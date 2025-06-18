@@ -3,7 +3,7 @@
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
 {
-    setFixedSize(320, 370);
+    setFixedSize(300, 350);
     m_initWindow = new InitWindow(this);
     m_centralWidget = new QWidget(this);
     m_gridLayout = new QGridLayout();
@@ -44,6 +44,8 @@ void MainWindow::handleGameSelection(int gameType)
         m_gameHelpWindow = new GameHelpWindow;
         m_gridLayout->addWidget(m_gameWindow, 0, 0);
         m_gridLayout->addWidget(m_gameHelpWindow, 0, 1);
+               m_gameWindow->setFocus();
+        m_gameWindow->setFocusPolicy(Qt::StrongFocus);
         m_centralWidget->setLayout(m_gridLayout);
         setCentralWidget(m_centralWidget);
     }

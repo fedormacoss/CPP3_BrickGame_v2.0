@@ -18,7 +18,8 @@ Snake::Snake()
 
 void Game::startnewgame()
 {
-
+    m_fillsize_x = m_widht / m_snakeitemsize;
+    m_fillsize_y = m_height / m_snakeitemsize;
     m_ispause = false;
     m_isgmaeover = false;
     m_ismoweblok = false;
@@ -26,7 +27,7 @@ void Game::startnewgame()
     m_food = new SnakeItem(10, 10);
 
     m_movesnaketimer = new QTimer();
-    connect(m_movesnaketimer,&QTimer::timeout,this,&Game::movesnakeslot);
+    connect(m_movesnaketimer, &QTimer::timeout, this, &Game::movesnakeslot);
     m_movesnaketimer->start(100);
 
     m_score = 0;
@@ -36,11 +37,19 @@ Game::Game()
 {
 
     m_snakeitemsize = 10;
-    // m_fillsize = width() / m_snakeitemsize;
-
+    m_fillsize_x = m_widht / m_snakeitemsize;
+    m_fillsize_y = m_height / m_snakeitemsize;
     startnewgame();
 }
-void Game::keyPressEvent(QKeyEvent *event)
+void Game::set_width(int widht)
+{
+    m_widht = widht;
+}
+void Game::set_height(int height)
+{
+    m_height = height;
+}
+void Game::handleKeyPress(QKeyEvent *event)
 {
     if (event->key() == Qt::Key_Space)
     {
@@ -52,6 +61,10 @@ void Game::keyPressEvent(QKeyEvent *event)
         m_ispause = !m_ispause;
         setgamestatus();
     }
+
+    if (m_ispause || m_isgmaeover)
+        return;
+
     if (event->key() == Qt::Key_Left && m_snake->m_snakedirection != Snake::snakedirection::right)
     {
         m_snake->m_snakedirection = Snake::snakedirection::left;
@@ -68,11 +81,8 @@ void Game::keyPressEvent(QKeyEvent *event)
     {
         m_snake->m_snakedirection = Snake::snakedirection::down;
     }
-    else if (event->key() == Qt::Key_Space)
-    {
-        m_ispause = !m_ispause;
-        setgamestatus();
-    }
+
+    emit needRepaint();
 }
 void Game::setgamestatus()
 {
@@ -92,6 +102,8 @@ void Game::setgamestatus()
 }
 void Game::movesnakeslot()
 {
+    m_fillsize_x = m_widht / m_snakeitemsize;
+    m_fillsize_y = m_height / m_snakeitemsize;
     SnakeItem *newsnakeitem;
     if (m_snake->m_snakedirection == Snake::snakedirection::right)
     {
@@ -110,19 +122,19 @@ void Game::movesnakeslot()
         newsnakeitem = new SnakeItem(m_snake->m_snakebody[0]->m_x, m_snake->m_snakebody[0]->m_y + 1);
     }
     // colision
-    if (newsnakeitem->m_x == m_fillsize)
+    if (newsnakeitem->m_x == m_fillsize_x)
     {
         newsnakeitem->m_x = 0;
     }
     else if (newsnakeitem->m_x < 0)
     {
-        newsnakeitem->m_x = m_fillsize - 1;
+        newsnakeitem->m_x = m_fillsize_x - 1;
     }
     else if (newsnakeitem->m_y < 0)
     {
-        newsnakeitem->m_y = m_fillsize - 1;
+        newsnakeitem->m_y = m_fillsize_y - 1;
     }
-    else if (newsnakeitem->m_y == m_fillsize)
+    else if (newsnakeitem->m_y == m_fillsize_y)
     {
         newsnakeitem->m_y = 0;
     }
@@ -153,7 +165,4 @@ void Game::movesnakeslot()
         m_snake->m_snakebody.insert(0, newsnakeitem);
     }
     emit needRepaint();
-    printf("dsfsf");
-    repaint();
-   
 }

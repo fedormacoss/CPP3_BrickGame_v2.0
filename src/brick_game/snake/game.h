@@ -5,7 +5,7 @@
 #include <QTimer>
 #include <QKeyEvent>
 #include <QRandomGenerator>
-#include"../../brick_game/help/input.h"  
+#include "../../brick_game/help/input.h"
 // #include"../../gui/desktop/gamewindow.h"
 class SnakeItem;
 class Snake;
@@ -47,28 +47,32 @@ private:
 
 class Game : public QWidget
 {
-Q_OBJECT
+    Q_OBJECT
     friend class GameWindow;
 
 public:
     Game();
 
-protected:
-    void keyPressEvent(QKeyEvent *event) ;
+  virtual void handleKeyPress(QKeyEvent *event);
 signals:
     void needRepaint();
+
 private:
     Snake *m_snake;
     SnakeItem *m_food;
     int m_snakeitemsize;
     QTimer *m_movesnaketimer;
-    int m_fillsize;
+    int m_fillsize_x;
+    int m_fillsize_y;
     int m_score;
     bool m_ispause;
     bool m_ismoweblok;
     bool m_isgmaeover;
+    int m_widht;
+ int m_height;
     void setgamestatus();
-    
+    void set_width(int m_widht);
+void set_height(int m_height);
     //  void gameover();
     void startnewgame();
     //  void createfood();

@@ -2,7 +2,7 @@
 GameHelpWindow::GameHelpWindow(QWidget *parent)
     : QWidget(parent)
 {
-    setFixedSize(50, 300);
+    setFixedSize(100, 300);
     setFocusPolicy(Qt::StrongFocus); 
 }
 void GameHelpWindow::paintEvent(QPaintEvent *event)

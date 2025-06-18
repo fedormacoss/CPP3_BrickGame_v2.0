@@ -16,10 +16,11 @@ public:
     void paintEvent(QPaintEvent *event) override;
     void Set_Game_type(int gameType);
     void Start_Game();
+    
 
 protected:
 
-  //  void keyPressEvent(QKeyEvent *event) override;
+  void keyPressEvent(QKeyEvent *event) override;
   
     
 private: 

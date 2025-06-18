@@ -4,7 +4,7 @@
 InitWindow::InitWindow(QWidget *parent)
     : QWidget(parent)
 {
-    setFixedSize(300, 300);
+    setFixedSize(250, 300);
     setFocusPolicy(Qt::StrongFocus); 
 }
 
