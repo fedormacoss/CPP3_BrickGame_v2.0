@@ -11,7 +11,8 @@ SOURCES += \
     gui/desktop/initwindow.cc \
     gui/desktop/gamewindow.cc \
     gui/desktop/gamehelpwindow.cc \
-    brick_game/help/input.cc
+    brick_game/help/input.cc \
+    brick_game/snake/game.cc
 
 # Заголовочные файлы
 HEADERS += \
@@ -19,6 +20,7 @@ HEADERS += \
     gui/desktop/initwindow.h \
     gui/desktop/gamewindow.h \
     gui/desktop/gamehelpwindow.h \
+    brick_game/snake/game.h \
     brick_game/help/input.h
 
 # Настройки установки

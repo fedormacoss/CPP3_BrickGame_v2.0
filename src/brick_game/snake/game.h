@@ -5,27 +5,27 @@
 #include<QTimer>
 #include<QKeyEvent>
 #include<QRandomGenerator>
-
+//#include"../../gui/desktop/gamewindow.h"
 class SnakeItem;
 class Snake;
 class Game;
 
-class snakeitem{
-    friend snake;
-    friend gamefiled;
+class SnakeItem{
+    friend Snake;
+    friend Game;
 public:
-    snakeitem(int x,int y);
+    SnakeItem(int x,int y);
 private:
     int m_x,m_y;
 
 };
 
-class snake{
-    friend gamefiled;
+class Snake{
+    friend Game;
 public:
-    snake();
+    Snake();
 private:
-    QList<snakeitem*> m_snakebody;
+    QList<SnakeItem*> m_snakebody;
     int m_snakebeginesize;
     enum snakedirection{
         up,
@@ -36,17 +36,18 @@ private:
     snakedirection m_snakedirection;
 };
 
-class gamefiled
-{
-    Q_OBJECT
+class Game {
+
+    
 public:
-    gamefiled();
+    Game();
 protected:
 
 
-private:
-    snake *m_snake;
-    snakeitem *m_food;
+private: 
+
+    Snake *m_snake;
+    SnakeItem *m_food;
     int m_snakeitemsize;
     QTimer *m_movesnaketimer;
     int m_fillsize;
@@ -54,12 +55,13 @@ private:
     bool m_ispause;
     bool m_ismoweblok;
     bool m_isgmaeover;
-    void setgamestatus();
-    void gameover();
+  //  void setgamestatus();
+  //  void gameover();
     void startnewgame();
-    void createfood();
+  //  void createfood();
+   
 private slots:
-    void movesnakeslot();
+  //  void movesnakeslot();
 
 };
 #endif // GAME_H

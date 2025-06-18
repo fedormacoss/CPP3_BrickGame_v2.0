@@ -18,8 +18,9 @@ public:
     MainWindow(QWidget *parent = nullptr);
 
     ~MainWindow();
-    private slots:
+private slots:
     void handleGameSelection(int gameType);
+
 private:
     InitWindow *m_initWindow;
     GameWindow *m_gameWindow;

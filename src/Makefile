@@ -57,20 +57,24 @@ SOURCES       = main.cc \
 		gui/desktop/initwindow.cc \
 		gui/desktop/gamewindow.cc \
 		gui/desktop/gamehelpwindow.cc \
-		brick_game/help/input.cc build/moc/moc_mainwindow.cpp \
+		brick_game/help/input.cc \
+		brick_game/snake/game.cc build/moc/moc_mainwindow.cpp \
 		build/moc/moc_initwindow.cpp \
 		build/moc/moc_gamewindow.cpp \
-		build/moc/moc_gamehelpwindow.cpp
+		build/moc/moc_gamehelpwindow.cpp \
+		build/moc/moc_game.cpp
 OBJECTS       = build/obj/main.o \
 		build/obj/mainwindow.o \
 		build/obj/initwindow.o \
 		build/obj/gamewindow.o \
 		build/obj/gamehelpwindow.o \
 		build/obj/input.o \
+		build/obj/game.o \
 		build/obj/moc_mainwindow.o \
 		build/obj/moc_initwindow.o \
 		build/obj/moc_gamewindow.o \
-		build/obj/moc_gamehelpwindow.o
+		build/obj/moc_gamehelpwindow.o \
+		build/obj/moc_game.o
 DIST          = /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/spec_pre.prf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/common/unix.conf \
 		/usr/lib/x86_64-linux-gnu/qt5/mkspecs/common/linux.conf \
@@ -152,12 +156,14 @@ DIST          = /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/spec_pre.prf \
 		gui/desktop/initwindow.h \
 		gui/desktop/gamewindow.h \
 		gui/desktop/gamehelpwindow.h \
+		brick_game/snake/game.h \
 		brick_game/help/input.h main.cc \
 		gui/desktop/mainwindow.cc \
 		gui/desktop/initwindow.cc \
 		gui/desktop/gamewindow.cc \
 		gui/desktop/gamehelpwindow.cc \
-		brick_game/help/input.cc
+		brick_game/help/input.cc \
+		brick_game/snake/game.cc
 QMAKE_TARGET  = snake
 DESTDIR       = 
 TARGET        = snake
@@ -341,8 +347,8 @@ distdir: FORCE
 	@test -d $(DISTDIR) || mkdir -p $(DISTDIR)
 	$(COPY_FILE) --parents $(DIST) $(DISTDIR)/
 	$(COPY_FILE) --parents /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/data/dummy.cpp $(DISTDIR)/
-	$(COPY_FILE) --parents gui/desktop/mainwindow.h gui/desktop/initwindow.h gui/desktop/gamewindow.h gui/desktop/gamehelpwindow.h brick_game/help/input.h $(DISTDIR)/
-	$(COPY_FILE) --parents main.cc gui/desktop/mainwindow.cc gui/desktop/initwindow.cc gui/desktop/gamewindow.cc gui/desktop/gamehelpwindow.cc brick_game/help/input.cc $(DISTDIR)/
+	$(COPY_FILE) --parents gui/desktop/mainwindow.h gui/desktop/initwindow.h gui/desktop/gamewindow.h gui/desktop/gamehelpwindow.h brick_game/snake/game.h brick_game/help/input.h $(DISTDIR)/
+	$(COPY_FILE) --parents main.cc gui/desktop/mainwindow.cc gui/desktop/initwindow.cc gui/desktop/gamewindow.cc gui/desktop/gamehelpwindow.cc brick_game/help/input.cc brick_game/snake/game.cc $(DISTDIR)/
 
 
 clean: compiler_clean 
@@ -373,13 +379,14 @@ compiler_moc_predefs_clean:
 build/moc/moc_predefs.h: /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/data/dummy.cpp
 	g++ -pipe -O2 -std=gnu++11 -Wall -Wextra -dM -E -o build/moc/moc_predefs.h /usr/lib/x86_64-linux-gnu/qt5/mkspecs/features/data/dummy.cpp
 
-compiler_moc_header_make_all: build/moc/moc_mainwindow.cpp build/moc/moc_initwindow.cpp build/moc/moc_gamewindow.cpp build/moc/moc_gamehelpwindow.cpp
+compiler_moc_header_make_all: build/moc/moc_mainwindow.cpp build/moc/moc_initwindow.cpp build/moc/moc_gamewindow.cpp build/moc/moc_gamehelpwindow.cpp build/moc/moc_game.cpp
 compiler_moc_header_clean:
-	-$(DEL_FILE) build/moc/moc_mainwindow.cpp build/moc/moc_initwindow.cpp build/moc/moc_gamewindow.cpp build/moc/moc_gamehelpwindow.cpp
+	-$(DEL_FILE) build/moc/moc_mainwindow.cpp build/moc/moc_initwindow.cpp build/moc/moc_gamewindow.cpp build/moc/moc_gamehelpwindow.cpp build/moc/moc_game.cpp
 build/moc/moc_mainwindow.cpp: gui/desktop/mainwindow.h \
 		gui/desktop/initwindow.h \
 		brick_game/help/input.h \
 		gui/desktop/gamewindow.h \
+		brick_game/snake/game.h \
 		gui/desktop/gamehelpwindow.h \
 		build/moc/moc_predefs.h \
 		/usr/lib/qt5/bin/moc
@@ -393,6 +400,8 @@ build/moc/moc_initwindow.cpp: gui/desktop/initwindow.h \
 
 build/moc/moc_gamewindow.cpp: gui/desktop/gamewindow.h \
 		brick_game/help/input.h \
+		brick_game/snake/game.h \
+		gui/desktop/gamewindow.h \
 		build/moc/moc_predefs.h \
 		/usr/lib/qt5/bin/moc
 	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/mss/Documents/CPP3_BrickGame_v2.0-1/src/build/moc/moc_predefs.h -I/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -I/home/mss/Documents/CPP3_BrickGame_v2.0-1/src -I/usr/include/x86_64-linux-gnu/qt5 -I/usr/include/x86_64-linux-gnu/qt5/QtWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtGui -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/c++/13 -I/usr/include/x86_64-linux-gnu/c++/13 -I/usr/include/c++/13/backward -I/usr/lib/gcc/x86_64-linux-gnu/13/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include gui/desktop/gamewindow.h -o build/moc/moc_gamewindow.cpp
@@ -402,6 +411,14 @@ build/moc/moc_gamehelpwindow.cpp: gui/desktop/gamehelpwindow.h \
 		build/moc/moc_predefs.h \
 		/usr/lib/qt5/bin/moc
 	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/mss/Documents/CPP3_BrickGame_v2.0-1/src/build/moc/moc_predefs.h -I/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -I/home/mss/Documents/CPP3_BrickGame_v2.0-1/src -I/usr/include/x86_64-linux-gnu/qt5 -I/usr/include/x86_64-linux-gnu/qt5/QtWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtGui -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/c++/13 -I/usr/include/x86_64-linux-gnu/c++/13 -I/usr/include/c++/13/backward -I/usr/lib/gcc/x86_64-linux-gnu/13/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include gui/desktop/gamehelpwindow.h -o build/moc/moc_gamehelpwindow.cpp
+
+build/moc/moc_game.cpp: brick_game/snake/game.h \
+		gui/desktop/gamewindow.h \
+		brick_game/help/input.h \
+		brick_game/snake/game.h \
+		build/moc/moc_predefs.h \
+		/usr/lib/qt5/bin/moc
+	/usr/lib/qt5/bin/moc $(DEFINES) --include /home/mss/Documents/CPP3_BrickGame_v2.0-1/src/build/moc/moc_predefs.h -I/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -I/home/mss/Documents/CPP3_BrickGame_v2.0-1/src -I/usr/include/x86_64-linux-gnu/qt5 -I/usr/include/x86_64-linux-gnu/qt5/QtWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtGui -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/c++/13 -I/usr/include/x86_64-linux-gnu/c++/13 -I/usr/include/c++/13/backward -I/usr/lib/gcc/x86_64-linux-gnu/13/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include brick_game/snake/game.h -o build/moc/moc_game.cpp
 
 compiler_moc_objc_header_make_all:
 compiler_moc_objc_header_clean:
@@ -423,6 +440,7 @@ build/obj/main.o: main.cc gui/desktop/mainwindow.h \
 		gui/desktop/initwindow.h \
 		brick_game/help/input.h \
 		gui/desktop/gamewindow.h \
+		brick_game/snake/game.h \
 		gui/desktop/gamehelpwindow.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o build/obj/main.o main.cc
 
@@ -430,6 +448,7 @@ build/obj/mainwindow.o: gui/desktop/mainwindow.cc gui/desktop/mainwindow.h \
 		gui/desktop/initwindow.h \
 		brick_game/help/input.h \
 		gui/desktop/gamewindow.h \
+		brick_game/snake/game.h \
 		gui/desktop/gamehelpwindow.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o build/obj/mainwindow.o gui/desktop/mainwindow.cc
 
@@ -438,7 +457,8 @@ build/obj/initwindow.o: gui/desktop/initwindow.cc gui/desktop/initwindow.h \
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o build/obj/initwindow.o gui/desktop/initwindow.cc
 
 build/obj/gamewindow.o: gui/desktop/gamewindow.cc gui/desktop/gamewindow.h \
-		brick_game/help/input.h
+		brick_game/help/input.h \
+		brick_game/snake/game.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o build/obj/gamewindow.o gui/desktop/gamewindow.cc
 
 build/obj/gamehelpwindow.o: gui/desktop/gamehelpwindow.cc gui/desktop/gamehelpwindow.h \
@@ -447,6 +467,11 @@ build/obj/gamehelpwindow.o: gui/desktop/gamehelpwindow.cc gui/desktop/gamehelpwi
 
 build/obj/input.o: brick_game/help/input.cc brick_game/help/input.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o build/obj/input.o brick_game/help/input.cc
+
+build/obj/game.o: brick_game/snake/game.cc brick_game/snake/game.h \
+		gui/desktop/gamewindow.h \
+		brick_game/help/input.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o build/obj/game.o brick_game/snake/game.cc
 
 build/obj/moc_mainwindow.o: build/moc/moc_mainwindow.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o build/obj/moc_mainwindow.o build/moc/moc_mainwindow.cpp
@@ -459,6 +484,9 @@ build/obj/moc_gamewindow.o: build/moc/moc_gamewindow.cpp
 
 build/obj/moc_gamehelpwindow.o: build/moc/moc_gamehelpwindow.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o build/obj/moc_gamehelpwindow.o build/moc/moc_gamehelpwindow.cpp
+
+build/obj/moc_game.o: build/moc/moc_game.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o build/obj/moc_game.o build/moc/moc_game.cpp
 
 ####### Install
 

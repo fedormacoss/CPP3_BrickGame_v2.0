@@ -40,6 +40,7 @@ void MainWindow::handleGameSelection(int gameType)
         // Создаем и показываем игру "Змейка"
         delete m_initWindow;
         m_gameWindow = new GameWindow;
+        m_gameWindow->Set_Game_type(gameType);
         m_gameHelpWindow = new GameHelpWindow;
         m_gridLayout->addWidget(m_gameWindow, 0, 0);
         m_gridLayout->addWidget(m_gameHelpWindow, 0, 1);
