@@ -142,7 +142,7 @@ void Game::movesnakeslot()
     if (m_snake->m_snakebody[0]->m_x == m_food->m_x && m_snake->m_snakebody[0]->m_y == m_food->m_y)
     {
         m_score++;
-        // createfood();
+        createfood();
         //  QString text="score: "+QString::number(m_score)+"\npause-prob";
 
         // emit chengetextsignals(text);
@@ -156,7 +156,7 @@ void Game::movesnakeslot()
     {
         if (newsnakeitem->m_x == m_snake->m_snakebody[i]->m_x && newsnakeitem->m_y == m_snake->m_snakebody[i]->m_y)
         {
-            // gameover();
+            gameover();
             break;
         }
     }
@@ -165,4 +165,27 @@ void Game::movesnakeslot()
         m_snake->m_snakebody.insert(0, newsnakeitem);
     }
     emit needRepaint();
+}
+void Game::createfood()
+{
+    m_food->m_x = QRandomGenerator::global()->bounded(0, m_fillsize_x - 1);
+    m_food->m_y = QRandomGenerator::global()->bounded(0, m_fillsize_y - 1);
+    for (int i = 0; i < m_snake->m_snakebody.size(); i++)
+    {
+        if (m_food->m_x == m_snake->m_snakebody[i]->m_x && m_food->m_y == m_snake->m_snakebody[i]->m_y)
+        {
+            return createfood();
+        }
+    }
+}
+void Game::gameover()
+{
+    m_isgmaeover = true;
+    m_movesnaketimer->stop();
+    // QString text="game ov prob";
+    // emit chengetextsignals(text);
+    delete m_snake;
+    delete m_movesnaketimer;
+    delete m_food;
+    repaint();
 }

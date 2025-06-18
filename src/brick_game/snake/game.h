@@ -53,7 +53,7 @@ class Game : public QWidget
 public:
     Game();
 
-  virtual void handleKeyPress(QKeyEvent *event);
+    virtual void handleKeyPress(QKeyEvent *event);
 signals:
     void needRepaint();
 
@@ -69,13 +69,13 @@ private:
     bool m_ismoweblok;
     bool m_isgmaeover;
     int m_widht;
- int m_height;
+    int m_height;
     void setgamestatus();
     void set_width(int m_widht);
-void set_height(int m_height);
-    //  void gameover();
+    void set_height(int m_height);
+    void gameover();
     void startnewgame();
-    //  void createfood();
+    void createfood();
 
 private slots:
     void movesnakeslot();
