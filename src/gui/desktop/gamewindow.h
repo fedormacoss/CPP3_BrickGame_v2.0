@@ -9,12 +9,13 @@
 class GameWindow : public QWidget
 {
     Q_OBJECT
+    friend Game;
     
 public:
     explicit GameWindow(QWidget *parent = nullptr);
-    void paintEvent(QPaintEvent *event) override;void Set_Game_type(int gameType){
-        m_gameType=gameType;
-    }  
+    void paintEvent(QPaintEvent *event) override;
+    void Set_Game_type(int gameType);
+    void Start_Game();
 
 protected:
 
@@ -22,7 +23,9 @@ protected:
   
     
 private: 
+int m_ItemSize =10;
 int m_gameType;
+Game *m_game;
 };
 
 #endif // GAMEWINDOW_H

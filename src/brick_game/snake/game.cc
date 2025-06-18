@@ -26,6 +26,7 @@ void Game::startnewgame()
     m_food = new SnakeItem(10, 10);
 
     m_movesnaketimer = new QTimer();
+    connect(m_movesnaketimer,&QTimer::timeout,this,&Game::movesnakeslot);
     m_movesnaketimer->start(100);
 
     m_score = 0;
@@ -35,6 +36,124 @@ Game::Game()
 {
 
     m_snakeitemsize = 10;
-   // m_fillsize = width() / m_snakeitemsize;
+    // m_fillsize = width() / m_snakeitemsize;
+
     startnewgame();
+}
+void Game::keyPressEvent(QKeyEvent *event)
+{
+    if (event->key() == Qt::Key_Space)
+    {
+        if (m_isgmaeover)
+        {
+            startnewgame();
+            return;
+        }
+        m_ispause = !m_ispause;
+        setgamestatus();
+    }
+    if (event->key() == Qt::Key_Left && m_snake->m_snakedirection != Snake::snakedirection::right)
+    {
+        m_snake->m_snakedirection = Snake::snakedirection::left;
+    }
+    else if (event->key() == Qt::Key_Up && m_snake->m_snakedirection != Snake::snakedirection::down)
+    {
+        m_snake->m_snakedirection = Snake::snakedirection::up;
+    }
+    else if (event->key() == Qt::Key_Right && m_snake->m_snakedirection != Snake::snakedirection::left)
+    {
+        m_snake->m_snakedirection = Snake::snakedirection::right;
+    }
+    else if (event->key() == Qt::Key_Down && m_snake->m_snakedirection != Snake::snakedirection::up)
+    {
+        m_snake->m_snakedirection = Snake::snakedirection::down;
+    }
+    else if (event->key() == Qt::Key_Space)
+    {
+        m_ispause = !m_ispause;
+        setgamestatus();
+    }
+}
+void Game::setgamestatus()
+{
+    // QString text;
+
+    if (m_ispause)
+    {
+        m_movesnaketimer->stop();
+        //   text="score: "+QString::number(m_score)+"\ncont-prob";
+    }
+    else
+    {
+        m_movesnaketimer->start(100);
+        //   text="score: "+QString::number(m_score)+"\npause-prob";
+    }
+    // emit chengetextsignals(text);
+}
+void Game::movesnakeslot()
+{
+    SnakeItem *newsnakeitem;
+    if (m_snake->m_snakedirection == Snake::snakedirection::right)
+    {
+        newsnakeitem = new SnakeItem(m_snake->m_snakebody[0]->m_x + 1, m_snake->m_snakebody[0]->m_y);
+    }
+    else if (m_snake->m_snakedirection == Snake::snakedirection::left)
+    {
+        newsnakeitem = new SnakeItem(m_snake->m_snakebody[0]->m_x - 1, m_snake->m_snakebody[0]->m_y);
+    }
+    else if (m_snake->m_snakedirection == Snake::snakedirection::up)
+    {
+        newsnakeitem = new SnakeItem(m_snake->m_snakebody[0]->m_x, m_snake->m_snakebody[0]->m_y - 1);
+    }
+    else
+    {
+        newsnakeitem = new SnakeItem(m_snake->m_snakebody[0]->m_x, m_snake->m_snakebody[0]->m_y + 1);
+    }
+    // colision
+    if (newsnakeitem->m_x == m_fillsize)
+    {
+        newsnakeitem->m_x = 0;
+    }
+    else if (newsnakeitem->m_x < 0)
+    {
+        newsnakeitem->m_x = m_fillsize - 1;
+    }
+    else if (newsnakeitem->m_y < 0)
+    {
+        newsnakeitem->m_y = m_fillsize - 1;
+    }
+    else if (newsnakeitem->m_y == m_fillsize)
+    {
+        newsnakeitem->m_y = 0;
+    }
+
+    if (m_snake->m_snakebody[0]->m_x == m_food->m_x && m_snake->m_snakebody[0]->m_y == m_food->m_y)
+    {
+        m_score++;
+        // createfood();
+        //  QString text="score: "+QString::number(m_score)+"\npause-prob";
+
+        // emit chengetextsignals(text);
+    }
+    else
+    {
+        m_snake->m_snakebody.removeLast();
+    }
+
+    for (int i = 0; i < m_snake->m_snakebody.size(); i++)
+    {
+        if (newsnakeitem->m_x == m_snake->m_snakebody[i]->m_x && newsnakeitem->m_y == m_snake->m_snakebody[i]->m_y)
+        {
+            // gameover();
+            break;
+        }
+    }
+    if (!m_isgmaeover)
+    {
+        m_snake->m_snakebody.insert(0, newsnakeitem);
+    }
+    emit needRepaint();
+    printf("dsfsf");
+    repaint();
+   
 }
