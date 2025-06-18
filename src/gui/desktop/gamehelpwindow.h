@@ -14,8 +14,10 @@ public:
 
 protected:
     void paintEvent(QPaintEvent *event) override;
-    
+public slots:
+    void chengetextslotScore(QString text);
 private:
+QString m_text;
 };
 
 #endif // GAMEHELPWINDOW_H

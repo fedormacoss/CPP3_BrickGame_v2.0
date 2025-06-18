@@ -56,8 +56,10 @@ public:
     virtual void handleKeyPress(QKeyEvent *event);
 signals:
     void needRepaint();
+    void ChengeTextSignalsScore(QString text);
 
 private:
+QString m_text;
     Snake *m_snake;
     SnakeItem *m_food;
     int m_snakeitemsize;

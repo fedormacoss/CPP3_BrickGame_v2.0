@@ -143,9 +143,9 @@ void Game::movesnakeslot()
     {
         m_score++;
         createfood();
-        //  QString text="score: "+QString::number(m_score)+"\npause-prob";
+        QString text = "score: " + QString::number(m_score);
 
-        // emit chengetextsignals(text);
+        emit ChengeTextSignalsScore(text);
     }
     else
     {

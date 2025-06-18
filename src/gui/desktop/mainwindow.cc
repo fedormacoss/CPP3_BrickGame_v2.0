@@ -40,11 +40,15 @@ void MainWindow::handleGameSelection(int gameType)
         // Создаем и показываем игру "Змейка"
         delete m_initWindow;
         m_gameWindow = new GameWindow;
-        m_gameWindow->Set_Game_type(gameType);
         m_gameHelpWindow = new GameHelpWindow;
+
+        m_gameWindow->Set_Game_type(gameType);
+        Game *game = m_gameWindow->getGame();
+        connect(game, &Game::ChengeTextSignalsScore, m_gameHelpWindow, &GameHelpWindow::chengetextslotScore);
+
         m_gridLayout->addWidget(m_gameWindow, 0, 0);
         m_gridLayout->addWidget(m_gameHelpWindow, 0, 1);
-               m_gameWindow->setFocus();
+        m_gameWindow->setFocus();
         m_gameWindow->setFocusPolicy(Qt::StrongFocus);
         m_centralWidget->setLayout(m_gridLayout);
         setCentralWidget(m_centralWidget);
