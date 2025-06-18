@@ -23,8 +23,9 @@ protected:
 
 private:
   int m_ItemSize = 10;
-  int m_gameType;
-  Game *m_game;
+  Game *m_game; 
+   int m_gameType;
+
 };
 
 #endif // GAMEWINDOW_H

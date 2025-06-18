@@ -59,19 +59,29 @@ signals:
     void ChengeTextSignalsScore(QString text);
 
 private:
-QString m_text;
-    Snake *m_snake;
+    int m_widht;
+    int m_height;  
+    int m_snakeitemsize;  
+      Snake *m_snake;
     SnakeItem *m_food;
-    int m_snakeitemsize;
+
+
+
+  
     QTimer *m_movesnaketimer;
+     bool m_ispause;   
+      bool m_isgmaeover;   
+    bool m_ismoweblok; 
+      int m_score;
+
     int m_fillsize_x;
     int m_fillsize_y;
-    int m_score;
-    bool m_ispause;
-    bool m_ismoweblok;
-    bool m_isgmaeover;
-    int m_widht;
-    int m_height;
+ 
+
+
+    
+    
+    QString m_text;
     void setgamestatus();
     void set_width(int m_widht);
     void set_height(int m_height);
