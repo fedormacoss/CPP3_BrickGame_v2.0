@@ -77,10 +77,22 @@ void Game::startnewgame()
 
     
     createfood(); 
-   
-    emit ChengeTextSignalsHighScore(m_score);
+   set_high();
+             qDebug() << "Score updated:111" << m_high_score;
+
+
     m_score = 0;
     
+}
+void Game::set_high(){
+
+    std::ifstream inFile("score_snake.txt");
+    if (inFile) {
+        inFile >> m_high_score;
+        if (inFile.fail()) m_high_score = 0;
+    }
+
+
 }
 void Game::stopGame()
 {
@@ -164,6 +176,7 @@ void Game::setgamestatus()
 
 void Game::movesnakeslot()
 {
+        emit ChengeTextSignalsHighScore(m_high_score);
     if (!m_snake || m_snake->m_snakebody.isEmpty())
         return;
 

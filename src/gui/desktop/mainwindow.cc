@@ -72,8 +72,7 @@ void MainWindow::handleGameSelection(int gameType)
 
          connect(m_game, &Game::ChengeTextSignalsScore,m_gameHelpWindow, &GameHelpWindow::chengetextslotScore);
 
-        // connect(m_game, &Game::ChengeTextSignalsHighScore,
-        //         m_gameHelpWindow, &GameHelpWindow::chengetextslotHighScore);
+        connect(m_game, &Game::ChengeTextSignalsHighScore,m_gameHelpWindow, &GameHelpWindow::chengetextslotHighScore);
 
         // Очищаем layout перед добавлением новых виджетов
         QLayoutItem *item;

@@ -55,13 +55,13 @@ public:
     explicit Game(QWidget* parent = nullptr);
     //Game();
     ~Game();
-    void stopGame();
+    void stopGame();    
     virtual void handleKeyPress(QKeyEvent *event);
 signals:
     void requestGameMenu();
     void needRepaint();
     void ChengeTextSignalsScore(int text);
-    void ChengeTextSignalsHighScore(int text);
+    void ChengeTextSignalsHighScore(int newScorehigh);
 
 private:
     int m_widht;
@@ -78,6 +78,7 @@ private:
 
     int m_fillsize_x;
     int m_fillsize_y;
+    int m_high_score;
 
     QString m_text;
     
@@ -87,6 +88,7 @@ private:
     void gameover();
     void startnewgame();
     void createfood();
+    void set_high();
 
 private slots:
     void movesnakeslot();

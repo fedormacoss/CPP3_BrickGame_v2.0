@@ -17,14 +17,14 @@ void GameHelpWindow::paintEvent(QPaintEvent *event)
 
     painter.drawText(10, 30, "Score: " + QString::number(m_score));
     painter.drawText(10, 60, "Level: " + QString::number(m_level));
-    painter.drawText(10, 90, "h: " + QString::number(m_newScorehigh));
+    painter.drawText(10, 90, "High score: " + QString::number(m_newScorehigh));
 
     // Добавляем проверки перед отрисовкой следующей фигуры
     if (m_nextPiece.size > 0 && !m_nextPiece.shape.empty())
     {
-        painter.drawText(10, 90, "Next:");
+        painter.drawText(10, 120, "Next:");
         int startX = 20;
-        int startY = 110;
+        int startY = 140;
         int cellSize = 10;
 
         for (int y = 0; y < m_nextPiece.size; y++)
@@ -56,14 +56,15 @@ void GameHelpWindow::paintEvent(QPaintEvent *event)
 }
 void GameHelpWindow::chengetextslotHighScore(int newScorehigh)
 {
-    m_newScorehigh = newScorehigh; 
+    m_newScorehigh = newScorehigh;   
+          //qDebug() << "Score updated:222" << m_newScorehigh;
+
     update();
 }
 void GameHelpWindow::chengetextslotScore(int newScore)
 {
     m_score = newScore;
-            qDebug() << "Score updated:" << newScore;
-
+    
     update();// Более эффективно, чем repaint()
 }
 void GameHelpWindow::updateScore(int newScore)
@@ -84,4 +85,5 @@ void GameHelpWindow::updateNextPiece()
         m_nextPiece = game->getNextPiece();
         update();
     }
+    update();
 }

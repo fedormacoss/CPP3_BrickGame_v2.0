@@ -58,6 +58,9 @@ void TetrisGame::newGame()
     {
         timer->start(500);
     }
+        emit nextPieceChanged();
+    emit needRepaint();
+    
 }
 
 void TetrisGame::handleKeyEvent(int key)
@@ -214,7 +217,7 @@ void TetrisGame::spawnPiece()
         gameOver();
     }
     emit nextPieceChanged();
-    //  updateHelpWindow();
+    emit needRepaint();
 }
 
 void TetrisGame::clearLines()
