@@ -30,7 +30,7 @@ private:
     Game *m_game = nullptr;
   int m_gameType;
     TetrisGame *m_tetrisGame = nullptr;
-  int m_cellSize;           // Размер клетки для тетриса
+  int m_cellSize;          
 };
 
 #endif // GAMEWINDOW_H

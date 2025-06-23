@@ -48,26 +48,21 @@ void InitWindow::paintEvent(QPaintEvent *event)
     painter.setPen(QPen(Qt::black, 2));
     painter.drawRect(0, 0, width()-1, height()-1);
     
-    // Настраиваем шрифт
     painter.setFont(QFont("Arial", 12, QFont::Bold));
     
-    // Определяем цвет текста в зависимости от выбора
     QColor snakeColor = (m_selectedGame == 1) ? Qt::red : Qt::black;
     QColor tetrisColor = (m_selectedGame == 2) ? Qt::red : Qt::black;
     
-    // Рисуем текст с выделением
     painter.setPen(snakeColor);
     painter.drawText(QRect(0, 50, width(), 40), Qt::AlignCenter, "Змейка: ВВЕРХ");
     
     painter.setPen(tetrisColor);
     painter.drawText(QRect(0, 100, width(), 40), Qt::AlignCenter, "Тетрис: ВНИЗ");
     
-    // Инструкции
     painter.setPen(Qt::darkBlue);
     painter.drawText(QRect(0, 160, width(), 30), Qt::AlignCenter, "ENTER - начать игру");
     painter.drawText(QRect(0, 190, width(), 30), Qt::AlignCenter, "ESC - выход");
     
-    // Отображаем текущий выбор
     if(m_selectedGame != 0) {
         QString gameName = (m_selectedGame == 1) ? "ЗМЕЙКА" : "ТЕТРИС";
         painter.setPen(Qt::blue);

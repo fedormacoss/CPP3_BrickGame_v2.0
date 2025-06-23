@@ -30,7 +30,6 @@ void GameWindow::paintEvent(QPaintEvent *event)
             return;
 
         QPainter painter(this);
-        // painter.begin(this);
 
         if (m_game->m_isgmaeover)
         {
@@ -85,7 +84,6 @@ void GameWindow::paintEvent(QPaintEvent *event)
             }
         }
 
-        // Отрисовка текущей фигуры
         if (!m_tetrisGame->isGameOver())
         {
             TetrisGame::Tetromino piece = m_tetrisGame->getCurrentPiece();
@@ -124,10 +122,8 @@ void GameWindow::Set_Game_type(int gameType)
         m_game->set_width(width());
         m_game->set_height(height());
 
-        // Подключение сигналов
        connect(m_game, &Game::needRepaint, this, QOverload<>::of(&GameWindow::repaint));
 
-        // Запуск игры
         m_game->startnewgame();
     }
     else if (m_gameType == 2)

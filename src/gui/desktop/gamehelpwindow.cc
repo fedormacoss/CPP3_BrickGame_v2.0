@@ -19,7 +19,6 @@ void GameHelpWindow::paintEvent(QPaintEvent *event)
     painter.drawText(10, 60, "Level: " + QString::number(m_level));
     painter.drawText(10, 90, "High score: " + QString::number(m_newScorehigh));
 
-    // Добавляем проверки перед отрисовкой следующей фигуры
     if (m_nextPiece.size > 0 && !m_nextPiece.shape.empty())
     {
         painter.drawText(10, 120, "Next:");
@@ -29,20 +28,17 @@ void GameHelpWindow::paintEvent(QPaintEvent *event)
 
         for (int y = 0; y < m_nextPiece.size; y++)
         {
-            // Проверка выхода за границы вектора
             if (y >= m_nextPiece.shape.size())
                 break;
 
             for (int x = 0; x < m_nextPiece.size; x++)
             {
-                // Проверка выхода за границы вектора
                 if (x >= m_nextPiece.shape[y].size())
                     break;
 
                 if (m_nextPiece.shape[y][x])
                 {
                     QRect rect(startX + x * cellSize, startY + y * cellSize, cellSize, cellSize);
-                    // Проверка допустимости индекса цвета
                     if (m_nextPiece.type >= 0 && m_nextPiece.type < 7)
                     {
                         painter.fillRect(rect, TetrisGame::COLORS[m_nextPiece.type]);
@@ -57,7 +53,6 @@ void GameHelpWindow::paintEvent(QPaintEvent *event)
 void GameHelpWindow::chengetextslotHighScore(int newScorehigh)
 {
     m_newScorehigh = newScorehigh;   
-          //qDebug() << "Score updated:222" << m_newScorehigh;
 
     update();
 }
@@ -65,7 +60,7 @@ void GameHelpWindow::chengetextslotScore(int newScore)
 {
     m_score = newScore;
     
-    update();// Более эффективно, чем repaint()
+    update();
 }
 void GameHelpWindow::updateScore(int newScore)
 {

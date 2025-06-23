@@ -222,7 +222,6 @@ void Game::movesnakeslot()
         createfood();
         qDebug() << "Score updated:" << m_score;
         emit ChengeTextSignalsScore( m_score);
-       // updateScoreDisplay();
 
     }
     else

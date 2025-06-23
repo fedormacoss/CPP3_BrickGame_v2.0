@@ -26,7 +26,6 @@ public:
     static const QColor COLORS[7];
     static const QVector<QVector<QVector<int>>> TETROMINOS;
 
-    // Геттеры для доступа к данным
     const QVector<QVector<int>>& getBoard() const { return board; }
     const Tetromino& getCurrentPiece() const { return currentPiece; }
     int getCurrentX() const { return currentX; }

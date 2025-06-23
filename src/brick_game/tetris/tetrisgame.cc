@@ -3,8 +3,8 @@
 #include <QRandomGenerator>
 #include <QMessageBox>
 #include <QFont>
-#include <QCoreApplication>                   // Добавьте эту строку
-#include "../../gui/desktop/gamehelpwindow.h" // Путь к gamehelpwindow.h
+#include <QCoreApplication>                  
+#include "../../gui/desktop/gamehelpwindow.h" 
 
 const QVector<QVector<QVector<int>>> TetrisGame::TETROMINOS = {
     {{0, 0, 0, 0}, {1, 1, 1, 1}, {0, 0, 0, 0}, {0, 0, 0, 0}},
@@ -15,7 +15,6 @@ const QVector<QVector<QVector<int>>> TetrisGame::TETROMINOS = {
     {{0, 1, 0}, {1, 1, 1}, {0, 0, 0}},
     {{1, 1, 0}, {0, 1, 1}, {0, 0, 0}}};
 
-// Инициализация цветов
 const QColor TetrisGame::COLORS[] = {
     QColor(Qt::cyan), QColor(Qt::blue), QColor(255, 165, 0),
     QColor(Qt::yellow), QColor(Qt::green), QColor(128, 0, 128), QColor(Qt::red)};
@@ -49,7 +48,6 @@ void TetrisGame::newGame()
     currentPiece = getRandomPiece();
     nextPiece = getRandomPiece();
 
-    // Начальная позиция
     currentX = BOARD_WIDTH / 2 - 1;
     currentY = 0;
 
@@ -58,9 +56,8 @@ void TetrisGame::newGame()
     {
         timer->start(500);
     }
-        emit nextPieceChanged();
+    emit nextPieceChanged();
     emit needRepaint();
-    
 }
 
 void TetrisGame::handleKeyEvent(int key)
@@ -107,8 +104,8 @@ void TetrisGame::gameLoop()
     if (!tryMove(currentPiece, currentX, currentY + 1))
     {
         lockPiece();
-        clearLines(); // Здесь есть emit scoreChanged()
-        spawnPiece(); // Здесь есть emit nextPieceChanged()
+        clearLines(); 
+        spawnPiece(); 
     }
     emit needRepaint();
 }
@@ -159,7 +156,6 @@ void TetrisGame::rotatePiece()
     Tetromino rotated = currentPiece;
     int size = rotated.size;
 
-    // Поворот матрицы
     for (int y = 0; y < size; y++)
     {
         for (int x = 0; x < size; x++)
@@ -211,7 +207,6 @@ void TetrisGame::spawnPiece()
     currentX = BOARD_WIDTH / 2 - 1;
     currentY = 0;
 
-    // Проверка на проигрыш
     if (!tryMove(currentPiece, currentX, currentY))
     {
         gameOver();
@@ -239,7 +234,7 @@ void TetrisGame::clearLines()
         if (lineComplete)
         {
             linesToClear++;
-            // Сдвиг линий вниз
+            
             for (int yy = y; yy > 0; yy--)
             {
                 for (int x = 0; x < BOARD_WIDTH; x++)
@@ -247,12 +242,11 @@ void TetrisGame::clearLines()
                     board[yy][x] = board[yy - 1][x];
                 }
             }
-            // Очистка верхней линии
             for (int x = 0; x < BOARD_WIDTH; x++)
             {
                 board[0][x] = 0;
             }
-            y++; // Проверить ту же позицию снова
+            y++; 
         }
     }
 
