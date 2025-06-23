@@ -20,11 +20,14 @@ public:
     ~MainWindow();
 private slots:
     void handleGameSelection(int gameType);
+   void returnToGameSelection();
 
 private:
-    InitWindow *m_initWindow;
-    GameWindow *m_gameWindow;
-    GameHelpWindow *m_gameHelpWindow;
+    InitWindow *m_initWindow = nullptr;
+    GameWindow *m_gameWindow = nullptr;
+    GameHelpWindow *m_gameHelpWindow = nullptr;
+    TetrisGame *m_tetrisGame = nullptr; 
+    Game *m_game = nullptr; 
     QWidget *m_centralWidget;
     QGridLayout *m_gridLayout;
 };

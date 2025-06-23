@@ -6,6 +6,7 @@
 #include <QKeyEvent>
 #include <QRandomGenerator>
 #include "../../brick_game/help/input.h"
+#include <fstream>
 // #include"../../gui/desktop/gamewindow.h"
 class SnakeItem;
 class Snake;
@@ -31,7 +32,7 @@ class Snake
 
 public:
     Snake();
-
+~Snake();
 private:
     QList<SnakeItem *> m_snakebody;
     int m_snakebeginesize;
@@ -51,37 +52,35 @@ class Game : public QWidget
     friend class GameWindow;
 
 public:
-    Game();
-
+    explicit Game(QWidget* parent = nullptr);
+    //Game();
+    ~Game();
+    void stopGame();
     virtual void handleKeyPress(QKeyEvent *event);
 signals:
+    void requestGameMenu();
     void needRepaint();
-    void ChengeTextSignalsScore(QString text);
+    void ChengeTextSignalsScore(int text);
+    void ChengeTextSignalsHighScore(int text);
 
 private:
     int m_widht;
-    int m_height;  
-    int m_snakeitemsize;  
-      Snake *m_snake;
+    int m_height;
+    int m_snakeitemsize;
+    Snake *m_snake;
     SnakeItem *m_food;
 
-
-
-  
-    QTimer *m_movesnaketimer;
-     bool m_ispause;   
-      bool m_isgmaeover;   
-    bool m_ismoweblok; 
-      int m_score;
+    QTimer *m_movesnaketimer = nullptr;
+    bool m_ispause;
+    bool m_isgmaeover;
+    bool m_ismoweblok;
+    int m_score;
 
     int m_fillsize_x;
     int m_fillsize_y;
- 
 
-
-    
-    
     QString m_text;
+    
     void setgamestatus();
     void set_width(int m_widht);
     void set_height(int m_height);

@@ -1,3 +1,14 @@
+# Enable debug information
+CONFIG += debug
+
+# Separate debug info
+QMAKE_CXXFLAGS += -g
+QMAKE_LFLAGS += -g
+
+# Disable optimizations for better debugging
+QMAKE_CXXFLAGS_DEBUG -= -O2
+QMAKE_CXXFLAGS_DEBUG += -O0
+
 QT       += core gui
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
@@ -12,7 +23,8 @@ SOURCES += \
     gui/desktop/gamewindow.cc \
     gui/desktop/gamehelpwindow.cc \
     brick_game/help/input.cc \
-    brick_game/snake/game.cc
+    brick_game/snake/game.cc \
+    brick_game/tetris/tetrisgame.cc
 
 # Заголовочные файлы
 HEADERS += \
@@ -21,7 +33,8 @@ HEADERS += \
     gui/desktop/gamewindow.h \
     gui/desktop/gamehelpwindow.h \
     brick_game/snake/game.h \
-    brick_game/help/input.h
+    brick_game/help/input.h \
+    brick_game/tetris/tetrisgame.h
 
 # Настройки установки
 qnx: target.path = /tmp/$${TARGET}/bin
@@ -42,3 +55,13 @@ UI_DIR = build/ui
 !buildtools:!exists($$MOC_DIR) {
     system(mkdir -p $$MOC_DIR)
 }
+
+# Добавляем пути для include
+INCLUDEPATH += $$PWD/gui/desktop \
+               $$PWD/brick_game/snake \
+               $$PWD/brick_game/tetris \
+               $$PWD/brick_game/help
+
+# Для лучшей отладки в VSCode
+# QMAKE_CXXFLAGS += -fdiagnostics-absolute-paths
+QMAKE_CXXFLAGS += -fdiagnostics-color=always

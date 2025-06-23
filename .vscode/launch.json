@@ -1,0 +1,38 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug Snake",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/snake",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [
+                {
+                    "name": "QT_QPA_PLATFORM",
+                    "value": "xcb"
+                }
+            ],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Set debug source paths",
+                    "text": "set substitute-path /home/mss/Documents/CPP3_BrickGame_v2.0-1/src ${workspaceFolder}"
+                }
+            ],
+            "preLaunchTask": "build",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "sourceFileMap": {
+                "/home/mss/Documents/CPP3_BrickGame_v2.0-1/src": "${workspaceFolder}"
+            }
+        }
+    ]
+}

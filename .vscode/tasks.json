@@ -2,37 +2,47 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "type": "cppbuild",
-            "label": "C/C++: g++ build active file",
-            "command": "/usr/bin/g++",
+            "label": "create-build-dir",
+            "type": "shell",
+            "command": "mkdir",
+            "args": ["-p", "${workspaceFolder}/src/build"],
+            "problemMatcher": []
+        },
+        {
+            "label": "qmake",
+            "type": "shell",
+            "command": "qmake",
             "args": [
-                "-std=c++11",
-                "-I/usr/include/qt5",
-                "-I/usr/include/qt5/QtWidgets",
-                "-I/usr/include/qt5/QtCore",
-                "-I/usr/include/qt5/QtGui",
-                "-L/usr/lib/x86_64-linux-gnu",
-                "-lQt5Widgets",
-                "-lQt5Core",
-                "-lQt5Gui",
-                "-lpthread",
-                "-lGL",
-                "-ldl",
-                "${file}",
-                "-o",
-                "${fileDirname}/${fileBasenameNoExtension}"
+                "${workspaceFolder}/src/snake.pro",
+                "CONFIG+=debug"
             ],
             "options": {
-                "cwd": "/usr/bin"
+                "cwd": "${workspaceFolder}/src/build"
             },
-            "problemMatcher": [
-                "$gcc"
-            ],
+            "problemMatcher": ["$gcc"],
+            "dependsOn": ["create-build-dir"],
+            "group": "build"
+        },
+        {
+            "label": "make",
+            "type": "shell",
+            "command": "make",
+            "args": ["-j4"],
+            "options": {
+                "cwd": "${workspaceFolder}/src/build"
+            },
+            "problemMatcher": ["$gcc"],
+            "group": "build",
+            "dependsOn": ["qmake"]
+        },
+        {
+            "label": "build",
+            "dependsOrder": "sequence",
+            "dependsOn": ["create-build-dir", "qmake", "make"],
             "group": {
                 "kind": "build",
                 "isDefault": true
-            },
-            "detail": "compiler: /usr/bin/g++"
+            }
         }
     ]
 }
