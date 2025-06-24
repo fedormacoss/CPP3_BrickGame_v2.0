@@ -12,12 +12,13 @@
 class SnakeItem;
 class Snake;
 class Game;
+class SnakeGameTest; 
 
 class SnakeItem {
   friend Snake;
   friend Game;
   friend class GameWindow;
-
+friend class SnakeGameTest; 
  public:
   SnakeItem(int x, int y);
 
@@ -28,6 +29,7 @@ class SnakeItem {
 class Snake {
   friend Game;
   friend class GameWindow;
+  friend class SnakeGameTest; 
 
  public:
   Snake();
@@ -43,7 +45,7 @@ class Snake {
 class Game : public QWidget {
   Q_OBJECT
   friend class GameWindow;
-
+  
  public:
   explicit Game(QWidget *parent = nullptr);
   // Game();
@@ -55,8 +57,11 @@ class Game : public QWidget {
   void needRepaint();
   void ChengeTextSignalsScore(int text);
   void ChengeTextSignalsHighScore(int newScorehigh);
+  void levelChanged(int newLevel);
 
  private:
+ friend class SnakeGameTest;
+
   int m_widht;
   int m_height;
   int m_snakeitemsize;
@@ -72,6 +77,7 @@ class Game : public QWidget {
   int m_fillsize_x;
   int m_fillsize_y;
   int m_high_score;
+  int m_level;
 
   QString m_text;
 
@@ -83,6 +89,7 @@ class Game : public QWidget {
   void createfood();
   int set_high();
   void write_score();
+  void change_level();
 
  private slots:
   void movesnakeslot();

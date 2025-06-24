@@ -16,7 +16,7 @@ CC            = gcc
 CXX           = g++
 DEFINES       = -DQT_DEPRECATED_WARNINGS -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_CORE_LIB
 CFLAGS        = -pipe -g -Wall -Wextra -D_REENTRANT -fPIC $(DEFINES)
-CXXFLAGS      = -pipe -g -fdiagnostics-color=always -g -O0 -std=gnu++11 -Wall -Wextra -D_REENTRANT -fPIC $(DEFINES)
+CXXFLAGS      = -pipe -g -fdiagnostics-color=always -g -O0 -std=gnu++17 -Wall -Wextra -D_REENTRANT -fPIC $(DEFINES)
 INCPATH       = -I. -Igui/desktop -Ibrick_game/snake -Ibrick_game/tetris -Ibrick_game/help -I/usr/include/x86_64-linux-gnu/qt5 -I/usr/include/x86_64-linux-gnu/qt5/QtWidgets -I/usr/include/x86_64-linux-gnu/qt5/QtGui -I/usr/include/x86_64-linux-gnu/qt5/QtCore -Ibuild/moc -I/usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++
 QMAKE         = /usr/lib/qt5/bin/qmake
 DEL_FILE      = rm -f
@@ -522,6 +522,44 @@ uninstall_target: FORCE
 
 
 install: install_target  FORCE
+
+####### Добавленные цели для тестирования и покрытия #######
+
+# Пути и настройки для тестов
+TEST_DIR = test
+TEST_SRCS = $(TEST_DIR)/game_test.cpp $(TEST_DIR)/tetris_test.cpp
+TEST_OBJS = $(patsubst $(TEST_DIR)/%.cpp,build/obj/$(TEST_DIR)/%.o,$(TEST_SRCS))
+TEST_TARGET = build/tests
+
+# Флаги для покрытия и тестов
+GCOV_FLAGS = -fprofile-arcs -ftest-coverage
+GTEST_INCLUDES = -I/usr/include/gtest -I. -Igui/desktop -Ibrick_game/snake -Ibrick_game/tetris -Ibrick_game/help
+GTEST_LIBS = -lgtest -lgtest_main -lpthread
+
+# Специальные флаги для тестовых файлов
+TEST_CXXFLAGS = $(CXXFLAGS) $(GCOV_FLAGS) $(GTEST_INCLUDES)
+
+# Правило для сборки тестов
+$(TEST_TARGET): $(TEST_OBJS) $(filter-out build/obj/main.o, $(OBJECTS))
+	$(LINK) $(LFLAGS) $(GCOV_FLAGS) -o $@ $^ $(LIBS) $(GTEST_LIBS)
+
+build/obj/$(TEST_DIR)/%.o: $(TEST_DIR)/%.cpp
+	@mkdir -p $(@D)
+	$(CXX) $(TEST_CXXFLAGS) $(INCPATH) -c $< -o $@
+
+# Запуск тестов и генерация отчетов
+test: $(TEST_TARGET)
+	./$(TEST_TARGET)
+
+coverage: test
+	lcov --capture --directory build/obj --output-file coverage.info --exclude '*/test/*' --exclude '*/moc/*'
+	genhtml coverage.info --output-directory coverage_report
+	gcovr --exclude='.*test.*' --exclude='.*moc.*' --html-details -o coverage_gcovr.html
+
+# Очистка файлов покрытия
+clean_coverage:
+	rm -f *.gcda *.gcno coverage.info
+	rm -rf coverage_report coverage_gcovr.html
 
 uninstall: uninstall_target  FORCE
 

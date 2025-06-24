@@ -36,11 +36,15 @@ void GameWindow::paintEvent(QPaintEvent *event) {
 
     // Отрисовка змейки
     for (SnakeItem *item : m_game->m_snake->m_snakebody) {
+         painter.setPen(Qt::green);
+          painter.setBrush(Qt::green);
       painter.drawEllipse(item->m_x * m_ItemSize, item->m_y * m_ItemSize,
                           m_ItemSize, m_ItemSize);
     }
 
     // Отрисовка еды
+    painter.setPen(Qt::red);
+      painter.setBrush(Qt::red);
     painter.drawEllipse(m_game->m_food->m_x * m_ItemSize,
                         m_game->m_food->m_y * m_ItemSize, m_ItemSize,
                         m_ItemSize);
@@ -82,7 +86,7 @@ void GameWindow::paintEvent(QPaintEvent *event) {
 
     if (m_tetrisGame->isGameOver()) {
       painter.setPen(Qt::red);
-      painter.setFont(QFont("Arial", 20, QFont::Bold));
+      painter.setFont(QFont("Arial", 15, QFont::Bold));
       painter.drawText(rect(), Qt::AlignCenter, "GAME OVER");
     }
   }

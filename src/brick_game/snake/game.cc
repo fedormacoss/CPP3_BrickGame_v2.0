@@ -56,6 +56,7 @@ void Game::startnewgame() {
   m_ispause = false;
   m_isgmaeover = false;
   m_ismoweblok = false;
+  m_level = 1;
   m_snake = new Snake();
   m_food = new SnakeItem(10, 10);
 
@@ -104,6 +105,7 @@ void Game::handleKeyPress(QKeyEvent *event) {
     return;
   }
   if (m_ispause || m_isgmaeover) return;
+  if(m_ismoweblok){return;}
 
   switch (event->key()) {
     case Qt::Key_Left:
@@ -126,7 +128,7 @@ void Game::handleKeyPress(QKeyEvent *event) {
       gameover();
       break;
   }
-
+  m_ismoweblok=true;
   emit needRepaint();
 }
 
@@ -179,7 +181,7 @@ void Game::movesnakeslot() {
   if (head->m_x == m_food->m_x && head->m_y == m_food->m_y) {
     m_score++;
     createfood();
-
+    change_level();
     if (set_high() < m_score) {
       write_score();
       qDebug() << "Score updated:0000" << m_score;
@@ -203,7 +205,7 @@ void Game::movesnakeslot() {
   } else {
     delete newsnakeitem;
   }
-
+  m_ismoweblok=false;
   emit needRepaint();
 }
 
@@ -252,4 +254,12 @@ void Game::gameover() {
   m_isgmaeover = true;
   if (m_movesnaketimer) m_movesnaketimer->stop();
   emit ChengeTextSignalsScore(m_score);
+}
+void Game::change_level() {
+  if (m_score % 5 == 0 && m_level < 10) {
+    m_level++;
+    m_movesnaketimer->stop();
+    m_movesnaketimer->start(100 - (m_level - 1) * 10);
+    emit levelChanged(m_level);
+  }
 }

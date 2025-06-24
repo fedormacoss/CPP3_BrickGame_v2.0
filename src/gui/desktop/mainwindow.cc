@@ -54,7 +54,8 @@ void MainWindow::handleGameSelection(int gameType) {
 
     connect(m_game, &Game::ChengeTextSignalsHighScore, m_gameHelpWindow,
             &GameHelpWindow::chengetextslotHighScore);
-
+    connect(m_game, &Game::levelChanged, m_gameHelpWindow,
+            &GameHelpWindow::updateLevel);
     QLayoutItem *item;
     while ((item = m_gridLayout->takeAt(0)) != nullptr) {
       delete item->widget();

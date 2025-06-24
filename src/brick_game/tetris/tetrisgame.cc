@@ -35,8 +35,8 @@ TetrisGame::TetrisGame(QObject *parent)
 
 TetrisGame::~TetrisGame() { timer->stop(); }
 void TetrisGame::newGame() {
-  set_high();
-  highscoreChanged(m_highScore);
+  m_highScore=set_high();
+  emit highscoreChanged(m_highScore);
   // Сброс игрового поля
   for (int i = 0; i < BOARD_HEIGHT; ++i) {
     board[i].fill(0);
@@ -233,13 +233,33 @@ void TetrisGame::clearLines() {
     int newInterval = 500 - (level - 1) * 40;
     if (newInterval < 100) newInterval = 100;
     timer->setInterval(newInterval);
+    if(set_high() <score){
+      write_score();
+      m_highScore=set_high(); 
+        emit highscoreChanged(m_highScore);
 
+    }
     emit scoreChanged(score);
     emit levelChanged(level);
   }
 }
 
 void TetrisGame::gameOver() {
+write_score();
+  gameOverFlag = true;
+  timer->stop();
+  emit needRepaint();
+}
+int TetrisGame::set_high() {
+  int hig=0;
+  std::ifstream inFile("score_tetris.txt");
+  if (inFile) {
+    inFile >> hig;
+    if (inFile.fail()) hig = 0;
+  }
+  return hig;
+}
+void TetrisGame::write_score(){
   std::ifstream inFile("score_tetris.txt");
   if (inFile) {
     if (!(inFile >> m_highScore)) {
@@ -254,14 +274,5 @@ void TetrisGame::gameOver() {
       outFile << this->score;
     }
   }
-  gameOverFlag = true;
-  timer->stop();
-  emit needRepaint();
-}
-void TetrisGame::set_high() {
-  std::ifstream inFile("score_tetris.txt");
-  if (inFile) {
-    inFile >> m_highScore;
-    if (inFile.fail()) m_highScore = 0;
-  }
+
 }

@@ -9,8 +9,9 @@
 const int BOARD_WIDTH = 10;
 const int BOARD_HEIGHT = 20;
 class GameHelpWindow;
-
+class TetrisGameTest; 
 class TetrisGame : public QObject {
+  friend class TetrisGameTest;
   Q_OBJECT
  public:
   ~TetrisGame();
@@ -59,6 +60,7 @@ class TetrisGame : public QObject {
   int m_highScore;
   int linesCleared;
   bool gameOverFlag;
+  
   QTimer *timer;
 
   Tetromino getRandomPiece();
@@ -69,7 +71,9 @@ class TetrisGame : public QObject {
   void spawnPiece();
   void clearLines();
   void gameOver();
-  void set_high();
+  int set_high();
+  void write_score();
+
 };
 
 #endif  // TETRISGAME_H
