@@ -4,68 +4,72 @@
 #include <QObject>
 #include <QTimer>
 #include <QVector>
+#include <fstream>
 
 const int BOARD_WIDTH = 10;
 const int BOARD_HEIGHT = 20;
 class GameHelpWindow;
 
-class TetrisGame : public QObject
-{
-    Q_OBJECT
-public:
-~TetrisGame();
-    explicit TetrisGame(QObject *parent = nullptr);
-    void newGame();
-    
-    struct Tetromino {
-        QVector<QVector<int>> shape;
-        int size;
-        int type;
-    };
+class TetrisGame : public QObject {
+  Q_OBJECT
+ public:
+  ~TetrisGame();
+  explicit TetrisGame(QObject *parent = nullptr);
+  void newGame();
 
-    static const QColor COLORS[7];
-    static const QVector<QVector<QVector<int>>> TETROMINOS;
+  struct Tetromino {
+    QVector<QVector<int>> shape;
+    int size;
+    int type;
+  };
 
-    const QVector<QVector<int>>& getBoard() const { return board; }
-    const Tetromino& getCurrentPiece() const { return currentPiece; }
-    int getCurrentX() const { return currentX; }
-    int getCurrentY() const { return currentY; }
-    bool isGameOver() const { return gameOverFlag; }
-    int getScore() const { return score; }
-    int getLevel() const { return level; }
-    const Tetromino& getNextPiece() const { return nextPiece; }
+  static const QColor COLORS[7];
+  static const QVector<QVector<QVector<int>>> TETROMINOS;
 
-public slots:
-    void handleKeyEvent(int key);
+  const QVector<QVector<int>> &getBoard() const { return board; }
+  const Tetromino &getCurrentPiece() const { return currentPiece; }
+  int getCurrentX() const { return currentX; }
+  int getCurrentY() const { return currentY; }
+  bool isGameOver() const { return gameOverFlag; }
+  int getScore() const { return score; }
+  int getLevel() const { return level; }
+  const Tetromino &getNextPiece() const { return nextPiece; }
 
-signals:
-    void needRepaint();
-    void scoreChanged(int newScore);
-    void levelChanged(int newLevel);
-    void nextPieceChanged();
+ public slots:
+  void handleKeyEvent(int key);
 
-private slots:
-    void gameLoop();
+ signals:
+  void needRepaint();
+  void scoreChanged(int newScore);
+  void highscoreChanged(int newScore);
+  void levelChanged(int newLevel);
+  void nextPieceChanged();
+  void requestGameMenu();
 
-private:
-    QVector<QVector<int>> board;
-    Tetromino currentPiece;
-    Tetromino nextPiece;
-    int currentX, currentY;
-    int score;
-    int level;
-    int linesCleared;
-    bool gameOverFlag;
-    QTimer *timer;
+ private slots:
+  void gameLoop();
 
-    Tetromino getRandomPiece();
-    bool tryMove(const Tetromino &piece, int newX, int newY);
-    void rotatePiece();
-    void hardDrop();
-    void lockPiece();
-    void spawnPiece();
-    void clearLines();
-    void gameOver();
+ private:
+  QVector<QVector<int>> board;
+  Tetromino currentPiece;
+  Tetromino nextPiece;
+  int currentX, currentY;
+  int score;
+  int level;
+  int m_highScore;
+  int linesCleared;
+  bool gameOverFlag;
+  QTimer *timer;
+
+  Tetromino getRandomPiece();
+  bool tryMove(const Tetromino &piece, int newX, int newY);
+  void rotatePiece();
+  void hardDrop();
+  void lockPiece();
+  void spawnPiece();
+  void clearLines();
+  void gameOver();
+  void set_high();
 };
 
-#endif // TETRISGAME_H
+#endif  // TETRISGAME_H

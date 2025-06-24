@@ -1,84 +1,72 @@
 #include "./gamehelpwindow.h"
+
 #include <QDebug>
 GameHelpWindow::GameHelpWindow(QWidget *parent)
-    : QWidget(parent), m_score(0), m_level(1)
-{
-    setFixedSize(100, 300);
+    : QWidget(parent), m_score(0), m_level(1) {
+  setFixedSize(100, 300);
 }
 
-void GameHelpWindow::paintEvent(QPaintEvent *event)
-{
-    Q_UNUSED(event);
-    QPainter painter(this);
-    painter.setPen(QPen(Qt::black, 2));
-    painter.drawRect(0, 0, width() - 1, height() - 1);
+void GameHelpWindow::paintEvent(QPaintEvent *event) {
+  Q_UNUSED(event);
+  QPainter painter(this);
+  painter.setPen(QPen(Qt::black, 2));
+  painter.drawRect(0, 0, width() - 1, height() - 1);
 
-    painter.setFont(QFont("Arial", 10));
+  painter.setFont(QFont("Arial", 10));
 
-    painter.drawText(10, 30, "Score: " + QString::number(m_score));
-    painter.drawText(10, 60, "Level: " + QString::number(m_level));
-    painter.drawText(10, 90, "High score: " + QString::number(m_newScorehigh));
+  painter.drawText(5, 30, "Score: " + QString::number(m_score));
+  painter.drawText(5, 60, "Level: " + QString::number(m_level));
+  painter.drawText(5, 90, "High score: ");
+  painter.drawText(5, 105, QString::number(m_newScorehigh));
 
-    if (m_nextPiece.size > 0 && !m_nextPiece.shape.empty())
-    {
-        painter.drawText(10, 120, "Next:");
-        int startX = 20;
-        int startY = 140;
-        int cellSize = 10;
+  if (m_nextPiece.size > 0 && !m_nextPiece.shape.empty()) {
+    painter.drawText(5, 120, "Next:");
+    int startX = 20;
+    int startY = 140;
+    int cellSize = 10;
 
-        for (int y = 0; y < m_nextPiece.size; y++)
-        {
-            if (y >= m_nextPiece.shape.size())
-                break;
+    for (int y = 0; y < m_nextPiece.size; y++) {
+      if (y >= m_nextPiece.shape.size()) break;
 
-            for (int x = 0; x < m_nextPiece.size; x++)
-            {
-                if (x >= m_nextPiece.shape[y].size())
-                    break;
+      for (int x = 0; x < m_nextPiece.size; x++) {
+        if (x >= m_nextPiece.shape[y].size()) break;
 
-                if (m_nextPiece.shape[y][x])
-                {
-                    QRect rect(startX + x * cellSize, startY + y * cellSize, cellSize, cellSize);
-                    if (m_nextPiece.type >= 0 && m_nextPiece.type < 7)
-                    {
-                        painter.fillRect(rect, TetrisGame::COLORS[m_nextPiece.type]);
-                    }
-                    painter.setPen(Qt::black);
-                    painter.drawRect(rect);
-                }
-            }
+        if (m_nextPiece.shape[y][x]) {
+          QRect rect(startX + x * cellSize, startY + y * cellSize, cellSize,
+                     cellSize);
+          if (m_nextPiece.type >= 0 && m_nextPiece.type < 7) {
+            painter.fillRect(rect, TetrisGame::COLORS[m_nextPiece.type]);
+          }
+          painter.setPen(Qt::black);
+          painter.drawRect(rect);
         }
+      }
     }
+  }
 }
-void GameHelpWindow::chengetextslotHighScore(int newScorehigh)
-{
-    m_newScorehigh = newScorehigh;   
+void GameHelpWindow::chengetextslotHighScore(int newScorehigh) {
+  m_newScorehigh = newScorehigh;
 
-    update();
+  update();
 }
-void GameHelpWindow::chengetextslotScore(int newScore)
-{
-    m_score = newScore;
-    
-    update();
+void GameHelpWindow::chengetextslotScore(int newScore) {
+  m_score = newScore;
+
+  update();
 }
-void GameHelpWindow::updateScore(int newScore)
-{
-    m_score = newScore;
-    update();
+void GameHelpWindow::updateScore(int newScore) {
+  m_score = newScore;
+  update();
 }
-void GameHelpWindow::updateLevel(int newLevel)
-{
-    m_level = newLevel;
-    update();
+void GameHelpWindow::updateLevel(int newLevel) {
+  m_level = newLevel;
+  update();
 }
 
-void GameHelpWindow::updateNextPiece()
-{
-    if (auto game = qobject_cast<TetrisGame *>(sender()))
-    {
-        m_nextPiece = game->getNextPiece();
-        update();
-    }
+void GameHelpWindow::updateNextPiece() {
+  if (auto game = qobject_cast<TetrisGame *>(sender())) {
+    m_nextPiece = game->getNextPiece();
     update();
+  }
+  update();
 }

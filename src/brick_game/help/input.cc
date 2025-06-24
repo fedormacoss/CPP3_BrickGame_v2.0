@@ -1,27 +1,26 @@
 #include "./input.h"
+
 #include <QKeyEvent>
-UserAction_t handleInput(int key)
-{
-    switch (key)
-    {
+UserAction_t handleInput(int key) {
+  switch (key) {
     case Qt::Key_Left:
-        return Left;
+      return Left;
     case Qt::Key_Right:
-        return Right;
+      return Right;
     case Qt::Key_Up:
-        return Up;
+      return Up;
     case Qt::Key_Down:
-        return Down;
+      return Down;
     case Qt::Key_Space:
-        return Action;
+      return Action;
     case Qt::Key_P:
-        return Pause;
+      return Pause;
     case Qt::Key_Escape:
-        return Terminate;
+      return Terminate;
     case Qt::Key_Enter:
     case Qt::Key_Return:
-        return Start;
+      return Start;
     default:
-        return static_cast<UserAction_t>(-1);
-    }
+      return static_cast<UserAction_t>(-1);
+  }
 }

@@ -49,6 +49,7 @@
     "files.associations": {
         "qapplication": "cpp",
         "sstream": "cpp",
-        "new": "cpp"
+        "new": "cpp",
+        "iosfwd": "cpp"
     }
 }

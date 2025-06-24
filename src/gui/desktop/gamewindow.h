@@ -1,36 +1,36 @@
 #ifndef GAMEWINDOW_H
 #define GAMEWINDOW_H
 
-#include <QWidget>
 #include <QPainter>
+#include <QWidget>
+
 #include "../../brick_game/help/input.h"
 #include "../../brick_game/snake/game.h"
 #include "../../brick_game/tetris/tetrisgame.h"
 
-class GameWindow : public QWidget
-{
+class GameWindow : public QWidget {
   Q_OBJECT
   friend Game;
 
-public:
- ~GameWindow();
+ public:
+  ~GameWindow();
   explicit GameWindow(QWidget *parent = nullptr);
   void paintEvent(QPaintEvent *event) override;
   void Set_Game_type(int gameType);
   void Start_Game();
-  Game *getGame()  { return m_game; }
+  Game *getGame() { return m_game; }
   void setTetrisGame(TetrisGame *game) { m_tetrisGame = game; }
   TetrisGame *getTetrisGame() const { return m_tetrisGame; }
 
-protected:
+ protected:
   void keyPressEvent(QKeyEvent *event) override;
 
-private:
+ private:
   int m_ItemSize = 10;
-    Game *m_game = nullptr;
+  Game *m_game = nullptr;
   int m_gameType;
-    TetrisGame *m_tetrisGame = nullptr;
-  int m_cellSize;          
+  TetrisGame *m_tetrisGame = nullptr;
+  int m_cellSize;
 };
 
-#endif // GAMEWINDOW_H
+#endif  // GAMEWINDOW_H

@@ -2,17 +2,16 @@
 #define input_H
 
 typedef enum {
-    Start,
-    Pause,
-    Terminate,
-    Left,
-    Right,
-    Up,
-    Down,
-    Action
+  Start,
+  Pause,
+  Terminate,
+  Left,
+  Right,
+  Up,
+  Down,
+  Action
 } UserAction_t;
 
+UserAction_t handleInput(int key);
 
-UserAction_t handleInput(int key); 
-
-#endif // input_H
+#endif  // input_H
