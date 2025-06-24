@@ -48,7 +48,7 @@ STRIP         = strip
 
 ####### Output directory
 
-OBJECTS_DIR   = build/obj/
+#OBJECTS_DIR   = build/obj/
 
 ####### Files
 
@@ -525,41 +525,80 @@ install: install_target  FORCE
 
 ####### Добавленные цели для тестирования и покрытия #######
 
-# Пути и настройки для тестов
+####### Добавленные цели для тестирования и покрытия #######
+
 TEST_DIR = test
-TEST_SRCS = $(TEST_DIR)/game_test.cpp $(TEST_DIR)/tetris_test.cpp
-TEST_OBJS = $(patsubst $(TEST_DIR)/%.cpp,build/obj/$(TEST_DIR)/%.o,$(TEST_SRCS))
-TEST_TARGET = build/tests
+TEST_BUILD_DIR = build/test
+TEST_SRCS = $(TEST_DIR)/game_test.cpp $(TEST_DIR)/tetris_test.cpp $(TEST_DIR)/test_main.cpp
+TEST_OBJS = $(patsubst $(TEST_DIR)/%.cpp,$(TEST_BUILD_DIR)/%.o,$(TEST_SRCS))
+TEST_TARGET = $(TEST_BUILD_DIR)/tests
 
 # Флаги для покрытия и тестов
 GCOV_FLAGS = -fprofile-arcs -ftest-coverage
-GTEST_INCLUDES = -I/usr/include/gtest -I. -Igui/desktop -Ibrick_game/snake -Ibrick_game/tetris -Ibrick_game/help
-GTEST_LIBS = -lgtest -lgtest_main -lpthread
+GTEST_INCLUDES = -isystem /usr/include/gtest -I. -Igui/desktop -Ibrick_game/snake -Ibrick_game/tetris -Ibrick_game/help
+GTEST_LIBS = -lgtest -lpthread
+
+# Qt флаги
+QT_CFLAGS = $(shell pkg-config --cflags Qt5Widgets Qt5Core)
+QT_LIBS = $(shell pkg-config --libs Qt5Widgets Qt5Core)
 
 # Специальные флаги для тестовых файлов
-TEST_CXXFLAGS = $(CXXFLAGS) $(GCOV_FLAGS) $(GTEST_INCLUDES)
+CXXFLAGS += $(GCOV_FLAGS)
+TEST_CXXFLAGS = $(CXXFLAGS) $(GCOV_FLAGS) $(GTEST_INCLUDES) $(QT_CFLAGS) -DQT_NO_KEYWORDS
+TEST_LDFLAGS = $(LDFLAGS) $(GCOV_FLAGS) $(QT_LIBS) $(GTEST_LIBS)
 
 # Правило для сборки тестов
 $(TEST_TARGET): $(TEST_OBJS) $(filter-out build/obj/main.o, $(OBJECTS))
-	$(LINK) $(LFLAGS) $(GCOV_FLAGS) -o $@ $^ $(LIBS) $(GTEST_LIBS)
-
-build/obj/$(TEST_DIR)/%.o: $(TEST_DIR)/%.cpp
 	@mkdir -p $(@D)
-	$(CXX) $(TEST_CXXFLAGS) $(INCPATH) -c $< -o $@
+	$(CXX) -o $@ $^ $(TEST_LDFLAGS)
 
+$(TEST_BUILD_DIR)/%.o: $(TEST_DIR)/%.cpp
+	@mkdir -p $(@D)
+	$(CXX) $(TEST_CXXFLAGS) -c $< -o $@
+GCOV_BIN := $(shell which gcov)
+ifeq ($(GCOV_BIN),)
+    GCOV_BIN = gcov  # Используем по умолчанию, если which не сработал
+endif
 # Запуск тестов и генерация отчетов
 test: $(TEST_TARGET)
 	./$(TEST_TARGET)
 
 coverage: test
-	lcov --capture --directory build/obj --output-file coverage.info --exclude '*/test/*' --exclude '*/moc/*'
-	genhtml coverage.info --output-directory coverage_report
-	gcovr --exclude='.*test.*' --exclude='.*moc.*' --html-details -o coverage_gcovr.html
+    # Генерируем отчет gcovr (простой и надежный)
+	@echo "Generating coverage report..."
+	@echo "GCOV_BIN: $(GCOV_BIN)"
+	@echo "Files with coverage data:"
+	@find . -name "*.gcda" -o -name "*.gcno" | xargs -I {} echo "  {}"
+	
+	gcovr --root $(PWD) \
+          --filter='$(PWD)/brick_game/' \
+          --filter='$(PWD)/gui/' \
+          --exclude='$(PWD)/test' \
+          --exclude='$(PWD)/build/test' \
+          --exclude='moc_.*' \
+          --exclude='qrc_.*' \
+          --exclude='unused' \
+          --exclude='/usr/.*' \
+          --html-details -o coverage.html \
+          --print-summary \
+          --gcov-executable $(GCOV_BIN) \
+          --keep \
+          --verbose
 
 # Очистка файлов покрытия
 clean_coverage:
-	rm -f *.gcda *.gcno coverage.info
-	rm -rf coverage_report coverage_gcovr.html
+	find . -name "*.gcda" -exec rm {} \;
+	find . -name "*.gcno" -exec rm {} \;
+	find . -name "*.gcov" -exec rm {} \;
+	find . -name "*.html" -exec rm {} \;
+	find . -name "*.css" -exec rm {} \;
+	rm -f coverage.info coverage.html
+	rm -rf coverage_report
+
+clean_test:
+	rm -rf $(TEST_BUILD_DIR)
+
+
 
 uninstall: uninstall_target  FORCE
 

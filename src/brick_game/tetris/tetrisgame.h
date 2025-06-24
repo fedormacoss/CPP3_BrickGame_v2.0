@@ -35,7 +35,7 @@ class TetrisGame : public QObject {
   int getScore() const { return score; }
   int getLevel() const { return level; }
   const Tetromino &getNextPiece() const { return nextPiece; }
-
+#ifndef QT_NO_KEYWORDS
  public slots:
   void handleKeyEvent(int key);
 
@@ -49,7 +49,7 @@ class TetrisGame : public QObject {
 
  private slots:
   void gameLoop();
-
+#endif
  private:
   QVector<QVector<int>> board;
   Tetromino currentPiece;

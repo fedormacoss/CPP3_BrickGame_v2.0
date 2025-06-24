@@ -6,19 +6,19 @@
 #include <QTimer>
 #include <QWidget>
 #include <fstream>
-
+#include <gtest/gtest_prod.h>
 #include "../../brick_game/help/input.h"
 // #include"../../gui/desktop/gamewindow.h"
 class SnakeItem;
 class Snake;
 class Game;
-class SnakeGameTest; 
+class GameTest; 
 
 class SnakeItem {
   friend Snake;
   friend Game;
   friend class GameWindow;
-friend class SnakeGameTest; 
+friend class GameTest; 
  public:
   SnakeItem(int x, int y);
 
@@ -29,13 +29,14 @@ friend class SnakeGameTest;
 class Snake {
   friend Game;
   friend class GameWindow;
-  friend class SnakeGameTest; 
+  friend class GameTest; 
 
  public:
   Snake();
   ~Snake();
 
  private:
+ FRIEND_TEST(GameTest, Initialization);
   QList<SnakeItem *> m_snakebody;
   int m_snakebeginesize;
   enum snakedirection { up, down, left, right };
@@ -51,16 +52,18 @@ class Game : public QWidget {
   // Game();
   ~Game();
   void stopGame();
+    #ifndef QT_NO_KEYWORDS
   virtual void handleKeyPress(QKeyEvent *event);
+
  signals:
   void requestGameMenu();
   void needRepaint();
   void ChengeTextSignalsScore(int text);
   void ChengeTextSignalsHighScore(int newScorehigh);
   void levelChanged(int newLevel);
-
+#endif
  private:
- friend class SnakeGameTest;
+ friend class GameTest;
 
   int m_widht;
   int m_height;
@@ -80,7 +83,7 @@ class Game : public QWidget {
   int m_level;
 
   QString m_text;
-
+FRIEND_TEST(GameTest, Initialization);
   void setgamestatus();
   void set_width(int m_widht);
   void set_height(int m_height);
@@ -90,8 +93,9 @@ class Game : public QWidget {
   int set_high();
   void write_score();
   void change_level();
-
+#ifndef QT_NO_KEYWORDS
  private slots:
   void movesnakeslot();
+  #endif
 };
 #endif  // GAME_H
