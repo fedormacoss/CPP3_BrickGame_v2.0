@@ -47,7 +47,6 @@ void Game::startnewgame() {
   if (m_movesnaketimer) delete m_movesnaketimer;
 
   if (m_widht <= 0 || m_height <= 0) {
-    qDebug() << "Invalid game size:" << m_widht << "x" << m_height;
     return;
   }
 
@@ -66,7 +65,6 @@ void Game::startnewgame() {
 
   createfood();
   m_high_score = set_high();
-  qDebug() << "Score updated:111" << m_high_score;
 
   m_score = 0;
 }
@@ -141,6 +139,7 @@ void Game::setgamestatus() {
 }
 
 void Game::movesnakeslot() {
+  
   emit ChengeTextSignalsHighScore(m_high_score);
   if (!m_snake || m_snake->m_snakebody.isEmpty()) return;
 
@@ -184,7 +183,6 @@ void Game::movesnakeslot() {
     change_level();
     if (set_high() < m_score) {
       write_score();
-      qDebug() << "Score updated:0000" << m_score;
       m_high_score = set_high();
     }
     emit ChengeTextSignalsScore(m_score);
@@ -262,4 +260,25 @@ void Game::change_level() {
     m_movesnaketimer->start(100 - (m_level - 1) * 10);
     emit levelChanged(m_level);
   }
+}
+
+//gets
+void Game::simulateKeyPress(Qt::Key key) {
+  handleKeyPress(new QKeyEvent(QEvent::KeyPress, key, Qt::NoModifier));
+}
+
+void Game::moveSnake() {
+  movesnakeslot();
+}
+
+void Game::setFoodPosition(int x, int y) {
+  m_food->m_x = x;
+  m_food->m_y = y;
+}
+
+void Game::addSnakeBodyPart(int x, int y) {
+  m_snake->m_snakebody.append(new SnakeItem(x, y));
+}
+int Game::getMoveInterval() const {
+    return m_movesnaketimer->interval();
 }

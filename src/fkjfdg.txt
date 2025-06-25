@@ -1,2 +1,2 @@
 QT_QPA_PLATFORM=xcb valgrind --leak-check=full ./snake
-find . -name '*.h' -o -name '*.cc' | xargs clang-format -i -style=Google
+find . -name '*.h' -o -name '*.cc' -name '*.cpp' | xargs clang-format -i -style=Google

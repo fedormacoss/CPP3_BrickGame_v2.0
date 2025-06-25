@@ -357,7 +357,7 @@ distdir: FORCE
 	$(COPY_FILE) --parents main.cc gui/desktop/mainwindow.cc gui/desktop/initwindow.cc gui/desktop/gamewindow.cc gui/desktop/gamehelpwindow.cc brick_game/help/input.cc brick_game/snake/game.cc brick_game/tetris/tetrisgame.cc $(DISTDIR)/
 
 
-clean: compiler_clean 
+clean: compiler_clean clean_coverage clean_test
 	-$(DEL_FILE) $(OBJECTS)
 	-$(DEL_FILE) *~ core *.core
 
@@ -543,8 +543,8 @@ QT_CFLAGS = $(shell pkg-config --cflags Qt5Widgets Qt5Core)
 QT_LIBS = $(shell pkg-config --libs Qt5Widgets Qt5Core)
 
 # Специальные флаги для тестовых файлов
-CXXFLAGS += $(GCOV_FLAGS)
-TEST_CXXFLAGS = $(CXXFLAGS) $(GCOV_FLAGS) $(GTEST_INCLUDES) $(QT_CFLAGS) -DQT_NO_KEYWORDS
+CXXFLAGSs += $(GCOV_FLAGS)
+TEST_CXXFLAGSs = $(CXXFLAGS) $(GCOV_FLAGS) $(GTEST_INCLUDES) $(QT_CFLAGS) -DQT_NO_KEYWORDS
 TEST_LDFLAGS = $(LDFLAGS) $(GCOV_FLAGS) $(QT_LIBS) $(GTEST_LIBS)
 
 # Правило для сборки тестов
@@ -554,7 +554,7 @@ $(TEST_TARGET): $(TEST_OBJS) $(filter-out build/obj/main.o, $(OBJECTS))
 
 $(TEST_BUILD_DIR)/%.o: $(TEST_DIR)/%.cpp
 	@mkdir -p $(@D)
-	$(CXX) $(TEST_CXXFLAGS) -c $< -o $@
+	$(CXX) $(TEST_CXXFLAGSs) -c $< -o $@
 GCOV_BIN := $(shell which gcov)
 ifeq ($(GCOV_BIN),)
     GCOV_BIN = gcov  # Используем по умолчанию, если which не сработал
@@ -562,16 +562,20 @@ endif
 # Запуск тестов и генерация отчетов
 test: $(TEST_TARGET)
 	./$(TEST_TARGET)
+ifeq ($(MAKECMDGOALS),coverage)
+    CXXFLAGS += -fprofile-arcs -ftest-coverage
+    LDFLAGS += -fprofile-arcs -ftest-coverage
+endif
 
 coverage: test
     # Генерируем отчет gcovr (простой и надежный)
-	@echo "Generating coverage report..."
-	@echo "GCOV_BIN: $(GCOV_BIN)"
-	@echo "Files with coverage data:"
-	@find . -name "*.gcda" -o -name "*.gcno" | xargs -I {} echo "  {}"
-	
+	#@echo "Generating coverage report..."
+	#@echo "GCOV_BIN: $(GCOV_BIN)"
+	#@echo "Files with coverage data:"
+	#@find . -name "*.gcda" -o -name "*.gcno" | xargs -I {} echo "  {}"
+	@mkdir -p coverage_report
 	gcovr --root $(PWD) \
-          --filter='$(PWD)/brick_game/' \
+          --filter='$(PWD)/brick_game/snake' \
           --filter='$(PWD)/gui/' \
           --exclude='$(PWD)/test' \
           --exclude='$(PWD)/build/test' \
@@ -579,7 +583,7 @@ coverage: test
           --exclude='qrc_.*' \
           --exclude='unused' \
           --exclude='/usr/.*' \
-          --html-details -o coverage.html \
+  		  --html-details coverage_report/coverage.html \
           --print-summary \
           --gcov-executable $(GCOV_BIN) \
           --keep \
@@ -592,6 +596,7 @@ clean_coverage:
 	find . -name "*.gcov" -exec rm {} \;
 	find . -name "*.html" -exec rm {} \;
 	find . -name "*.css" -exec rm {} \;
+	
 	rm -f coverage.info coverage.html
 	rm -rf coverage_report
 

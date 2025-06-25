@@ -12,15 +12,15 @@
 class SnakeItem;
 class Snake;
 class Game;
-class GameTest; 
 
 class SnakeItem {
   friend Snake;
   friend Game;
   friend class GameWindow;
-friend class GameTest; 
  public:
   SnakeItem(int x, int y);
+    int x() const { return m_x; }  
+  int y() const { return m_y; } 
 
  private:
   int m_x, m_y;
@@ -29,12 +29,12 @@ friend class GameTest;
 class Snake {
   friend Game;
   friend class GameWindow;
-  friend class GameTest; 
 
  public:
   Snake();
   ~Snake();
-
+  int bodySize() const { return m_snakebody.size(); }
+  const QList<SnakeItem*>& body() const { return m_snakebody; }
  private:
  FRIEND_TEST(GameTest, Initialization);
   QList<SnakeItem *> m_snakebody;
@@ -46,8 +46,32 @@ class Snake {
 class Game : public QWidget {
   Q_OBJECT
   friend class GameWindow;
-  
+   friend class GameTest;
  public:
+ //gets
+     int getWidth() const { return m_widht; }
+    int getHeight() const { return m_height; }
+    int getSnakeItemSize() const { return m_snakeitemsize; }
+    bool isPaused() const { return m_ispause; }
+    bool isGameOver() const { return m_isgmaeover; }
+    int getScore() const { return m_score; }
+    int getHighScore() const { return m_high_score; }
+    int getLevel() const { return m_level; }
+    const QString& getText() const { return m_text; }
+    const Snake* getSnake() const { return m_snake; }
+    const SnakeItem* getFood() const { return m_food; }
+    int getFieldSizeX() const { return m_fillsize_x; }
+    int getFieldSizeY() const { return m_fillsize_y; }
+int getMoveInterval() const;
+      void simulateKeyPress(Qt::Key key);
+  void moveSnake();
+  void setFoodPosition(int x, int y);
+  void addSnakeBodyPart(int x, int y);
+    //end
+    #ifdef QT_NO_KEYWORDS
+ void movesnakeslot();
+    #endif
+
   explicit Game(QWidget *parent = nullptr);
   // Game();
   ~Game();
@@ -63,7 +87,6 @@ class Game : public QWidget {
   void levelChanged(int newLevel);
 #endif
  private:
- friend class GameTest;
 
   int m_widht;
   int m_height;
