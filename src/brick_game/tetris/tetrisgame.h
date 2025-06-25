@@ -28,27 +28,27 @@ class TetrisGame : public QObject {
   static const QColor COLORS[7];
   static const QVector<QVector<QVector<int>>> TETROMINOS;
 
-  const QVector<QVector<int>> &getBoard() const { return board; }
-  const Tetromino &getCurrentPiece() const { return currentPiece; }
-  int getCurrentX() const { return currentX; }
-  int getCurrentY() const { return currentY; }
-  bool isGameOver() const { return gameOverFlag; }
-  int getScore() const { return score; }
-  int getLevel() const { return level; }
-  const Tetromino &getNextPiece() const { return nextPiece; }
+  const QVector<QVector<int>> &getBoard() const { return m_board; }
+  const Tetromino &getCurrentPiece() const { return m_currentPiece; }
+  int getCurrentX() const { return m_currentX; }
+  int getCurrentY() const { return m_currentY; }
+  bool isGameOver() const { return m_gameOverFlag; }
+  int getScore() const { return m_score; }
+  int getLevel() const { return m_level; }
+  const Tetromino &getNextPiece() const { return m_nextPiece; }
   int getHighScore() const { return m_highScore; }
 // Новые геттеры и сеттеры для тестирования
 #ifdef QT_NO_KEYWORDS
-  int getLinesCleared() const { return linesCleared; }
-  void setBoardCell(int row, int col, int value) { board[row][col] = value; }
-  void setCurrentPiece(const Tetromino &piece) { currentPiece = piece; }
-  void setNextPiece(const Tetromino &piece) { nextPiece = piece; }
+  int getLinesCleared() const { return m_linesCleared; }
+  void setBoardCell(int row, int col, int value) { m_board[row][col] = value; }
+  void setCurrentPiece(const Tetromino &piece) { m_currentPiece = piece; }
+  void setNextPiece(const Tetromino &piece) { m_nextPiece = piece; }
   void setCurrentPosition(int x, int y) {
-    currentX = x;
-    currentY = y;
+    m_currentX = x;
+    m_currentY = y;
   }
-  void setScore(int newScore) { score = newScore; }
-  void setLinesCleared(int lines) { linesCleared = lines; }
+  void setScore(int newScore) { m_score = newScore; }
+  void setLinesCleared(int lines) { m_linesCleared = lines; }
   void setHighScore(int high) { m_highScore = high; }
   void callGameLoop() { gameLoop(); }
   void callLockPiece() { lockPiece(); }
@@ -82,15 +82,15 @@ class TetrisGame : public QObject {
   void gameLoop();
 #endif
  private:
-  QVector<QVector<int>> board;
-  Tetromino currentPiece;
-  Tetromino nextPiece;
-  int currentX, currentY;
-  int score;
-  int level;
+  QVector<QVector<int>> m_board;
+  Tetromino m_currentPiece;
+  Tetromino m_nextPiece;
+  int m_currentX, m_currentY;
+  int m_score;
+  int m_level;
   int m_highScore;
-  int linesCleared;
-  bool gameOverFlag;
+  int m_linesCleared;
+  bool m_gameOverFlag;
 
   QTimer *timer;
 

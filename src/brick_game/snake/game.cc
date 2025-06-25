@@ -1,5 +1,4 @@
 #include "./game.h"
-
 #include <QDebug>
 namespace s21
 {
@@ -36,7 +35,6 @@ namespace s21
   {
     if (m_snake)
     {
-      // Удаляем все элементы змейки
       for (SnakeItem *item : m_snake->m_snakebody)
       {
         delete item;
@@ -316,6 +314,7 @@ namespace s21
   }
   void Game::change_level()
   {
+    if(m_score==200){gameover();}
     if (m_score % 5 == 0 && m_level < 10)
     {
       m_level++;

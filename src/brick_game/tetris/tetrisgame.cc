@@ -25,11 +25,11 @@ namespace s21
 
   TetrisGame::TetrisGame(QObject *parent)
       : QObject(parent),
-        board(BOARD_HEIGHT, QVector<int>(BOARD_WIDTH, 0)),
-        score(0),
-        level(1),
-        linesCleared(0),
-        gameOverFlag(false)
+        m_board(BOARD_HEIGHT, QVector<int>(BOARD_WIDTH, 0)),
+        m_score(0),
+        m_level(1),
+        m_linesCleared(0),
+        m_gameOverFlag(false)
   {
     timer = new QTimer(this); // Используем this как родителя
     connect(timer, &QTimer::timeout, this, &TetrisGame::gameLoop);
@@ -43,20 +43,20 @@ namespace s21
     // Сброс игрового поля
     for (int i = 0; i < BOARD_HEIGHT; ++i)
     {
-      board[i].fill(0);
+      m_board[i].fill(0);
     }
 
-    score = 0;
-    level = 1;
-    linesCleared = 0;
-    gameOverFlag = false;
+    m_score = 0;
+    m_level = 1;
+    m_linesCleared = 0;
+    m_gameOverFlag = false;
 
     // Генерация новых фигур
-    currentPiece = getRandomPiece();
-    nextPiece = getRandomPiece();
+    m_currentPiece = getRandomPiece();
+    m_nextPiece = getRandomPiece();
 
-    currentX = BOARD_WIDTH / 2 - 1;
-    currentY = 0;
+    m_currentX = BOARD_WIDTH / 2 - 1;
+    m_currentY = 0;
 
     // Перезапуск таймера
     if (!timer->isActive())
@@ -69,7 +69,7 @@ namespace s21
 
   void TetrisGame::handleKeyEvent(int key)
   {
-    if (gameOverFlag)
+    if (m_gameOverFlag)
     {
       if (key == Qt::Key_Enter || key == Qt::Key_Return)
       {
@@ -90,15 +90,15 @@ namespace s21
     switch (key)
     {
     case Qt::Key_Left:
-      tryMove(currentPiece, currentX - 1, currentY);
+      tryMove(m_currentPiece, m_currentX - 1, m_currentY);
       emit needRepaint();
       break;
     case Qt::Key_Right:
-      tryMove(currentPiece, currentX + 1, currentY);
+      tryMove(m_currentPiece, m_currentX + 1, m_currentY);
       emit needRepaint();
       break;
     case Qt::Key_Down:
-      tryMove(currentPiece, currentX, currentY + 1);
+      tryMove(m_currentPiece, m_currentX, m_currentY + 1);
       emit needRepaint();
       break;
     case Qt::Key_Up:
@@ -117,7 +117,7 @@ namespace s21
 
   void TetrisGame::gameLoop()
   {
-    if (!tryMove(currentPiece, currentX, currentY + 1))
+    if (!tryMove(m_currentPiece, m_currentX, m_currentY + 1))
     {
       lockPiece();
       clearLines();
@@ -155,54 +155,54 @@ namespace s21
         }
 
         // Проверка столкновений
-        if (boardY >= 0 && board[boardY][boardX])
+        if (boardY >= 0 && m_board[boardY][boardX])
         {
           return false;
         }
       }
     }
 
-    currentX = newX;
-    currentY = newY;
+    m_currentX = newX;
+    m_currentY = newY;
     return true;
   }
 
   void TetrisGame::rotatePiece()
   {
-    Tetromino rotated = currentPiece;
+    Tetromino rotated = m_currentPiece;
     int size = rotated.size;
 
     for (int y = 0; y < size; y++)
     {
       for (int x = 0; x < size; x++)
       {
-        rotated.shape[x][size - 1 - y] = currentPiece.shape[y][x];
+        rotated.shape[x][size - 1 - y] = m_currentPiece.shape[y][x];
       }
     }
 
-    if (tryMove(rotated, currentX, currentY))
+    if (tryMove(rotated, m_currentX, m_currentY))
     {
-      currentPiece = rotated;
+      m_currentPiece = rotated;
     }
   }
 
   void TetrisGame::hardDrop()
   {
-    while (tryMove(currentPiece, currentX, currentY + 1))
+    while (tryMove(m_currentPiece, m_currentX, m_currentY + 1))
     {
     }
   }
 
   void TetrisGame::lockPiece()
   {
-    for (int y = 0; y < currentPiece.size; y++)
+    for (int y = 0; y < m_currentPiece.size; y++)
     {
-      for (int x = 0; x < currentPiece.size; x++)
+      for (int x = 0; x < m_currentPiece.size; x++)
       {
-        if (currentPiece.shape[y][x])
+        if (m_currentPiece.shape[y][x])
         {
-          int boardX = currentX + x;
-          int boardY = currentY + y;
+          int boardX = m_currentX + x;
+          int boardY = m_currentY + y;
 
           if (boardY < 0)
           {
@@ -210,7 +210,7 @@ namespace s21
             return;
           }
 
-          board[boardY][boardX] = currentPiece.type + 1;
+          m_board[boardY][boardX] = m_currentPiece.type + 1;
         }
       }
     }
@@ -218,12 +218,12 @@ namespace s21
 
   void TetrisGame::spawnPiece()
   {
-    currentPiece = nextPiece;
-    nextPiece = getRandomPiece();
-    currentX = BOARD_WIDTH / 2 - 1;
-    currentY = 0;
+    m_currentPiece = m_nextPiece;
+    m_nextPiece = getRandomPiece();
+    m_currentX = BOARD_WIDTH / 2 - 1;
+    m_currentY = 0;
 
-    if (!tryMove(currentPiece, currentX, currentY))
+    if (!tryMove(m_currentPiece, m_currentX, m_currentY))
     {
       gameOver();
     }
@@ -240,7 +240,7 @@ namespace s21
       bool lineComplete = true;
       for (int x = 0; x < BOARD_WIDTH; x++)
       {
-        if (board[y][x] == 0)
+        if (m_board[y][x] == 0)
         {
           lineComplete = false;
           break;
@@ -255,12 +255,12 @@ namespace s21
         {
           for (int x = 0; x < BOARD_WIDTH; x++)
           {
-            board[yy][x] = board[yy - 1][x];
+            m_board[yy][x] = m_board[yy - 1][x];
           }
         }
         for (int x = 0; x < BOARD_WIDTH; x++)
         {
-          board[0][x] = 0;
+          m_board[0][x] = 0;
         }
         y++;
       }
@@ -269,30 +269,30 @@ namespace s21
     if (linesToClear > 0)
     {
       // Обновление счета
-      linesCleared += linesToClear;
-      score += (linesToClear * linesToClear * 100) * level;
-      level = linesCleared / 10 + 1;
+      m_linesCleared += linesToClear;
+      m_score += (linesToClear * linesToClear * 100) * m_level;
+      m_level = m_linesCleared / 10 + 1;
 
       // Ускорение игры
-      int newInterval = 500 - (level - 1) * 40;
+      int newInterval = 500 - (m_level - 1) * 40;
       if (newInterval < 100)
         newInterval = 100;
       timer->setInterval(newInterval);
-      if (set_high() < score)
+      if (set_high() < m_score)
       {
         write_score();
         m_highScore = set_high();
         emit highscoreChanged(m_highScore);
       }
-      emit scoreChanged(score);
-      emit levelChanged(level);
+      emit scoreChanged(m_score);
+      emit levelChanged(m_level);
     }
   }
 
   void TetrisGame::gameOver()
   {
     write_score();
-    gameOverFlag = true;
+    m_gameOverFlag = true;
     timer->stop();
     emit needRepaint();
   }
@@ -320,12 +320,12 @@ namespace s21
       inFile.close();
     }
 
-    if (score > m_highScore)
+    if (m_score > m_highScore)
     {
       std::ofstream outFile("score_tetris.txt");
       if (outFile)
       {
-        outFile << this->score;
+        outFile << this->m_score;
       }
     }
   }
