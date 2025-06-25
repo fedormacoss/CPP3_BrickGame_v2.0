@@ -7,7 +7,9 @@
 #include "../../brick_game/help/input.h"
 #include "../../brick_game/snake/game.h"
 #include "../../brick_game/tetris/tetrisgame.h"
-
+// namespace s21 {
+//     class Game;
+// }
 class GameWindow : public QWidget {
   Q_OBJECT
   friend Game;
@@ -18,18 +20,18 @@ class GameWindow : public QWidget {
   void paintEvent(QPaintEvent *event) override;
   void Set_Game_type(int gameType);
   void Start_Game();
-  Game *getGame() { return m_game; }
-  void setTetrisGame(TetrisGame *game) { m_tetrisGame = game; }
-  TetrisGame *getTetrisGame() const { return m_tetrisGame; }
+  s21::Game *getGame() { return m_game; }
+  void setTetrisGame(s21::TetrisGame *game) { m_tetrisGame = game; }
+  s21::TetrisGame *getTetrisGame() const { return m_tetrisGame; }
 
  protected:
   void keyPressEvent(QKeyEvent *event) override;
 
  private:
   int m_ItemSize = 10;
-  Game *m_game = nullptr;
+  s21::Game *m_game = nullptr;
   int m_gameType;
-  TetrisGame *m_tetrisGame = nullptr;
+  s21::TetrisGame *m_tetrisGame = nullptr;
   int m_cellSize;
 };
 

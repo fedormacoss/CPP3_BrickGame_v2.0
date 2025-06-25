@@ -41,20 +41,20 @@ void MainWindow::handleGameSelection(int gameType) {
   if (gameType == 1) {
     m_gameWindow = new GameWindow(this);
     m_gameHelpWindow = new GameHelpWindow(this);
-    m_game = new Game(this);
+    m_game = new s21::Game(this);
     m_gameWindow->Set_Game_type(gameType);
 
     m_game = m_gameWindow->getGame();
 
-    connect(m_game, &Game::requestGameMenu, this,
+    connect(m_game, &s21::Game::requestGameMenu, this,
             &MainWindow::returnToGameSelection);
 
-    connect(m_game, &Game::ChengeTextSignalsScore, m_gameHelpWindow,
+    connect(m_game, &s21::Game::ChengeTextSignalsScore, m_gameHelpWindow,
             &GameHelpWindow::chengetextslotScore);
 
-    connect(m_game, &Game::ChengeTextSignalsHighScore, m_gameHelpWindow,
+    connect(m_game, &s21::Game::ChengeTextSignalsHighScore, m_gameHelpWindow,
             &GameHelpWindow::chengetextslotHighScore);
-    connect(m_game, &Game::levelChanged, m_gameHelpWindow,
+    connect(m_game, &s21::Game::levelChanged, m_gameHelpWindow,
             &GameHelpWindow::updateLevel);
     QLayoutItem *item;
     while ((item = m_gridLayout->takeAt(0)) != nullptr) {
@@ -68,23 +68,23 @@ void MainWindow::handleGameSelection(int gameType) {
   } else if (gameType == 2) {
     m_gameWindow = new GameWindow(this);
     m_gameHelpWindow = new GameHelpWindow(this);
-    m_tetrisGame = new TetrisGame(this);
+    m_tetrisGame = new s21::TetrisGame(this);
     m_gameWindow->Set_Game_type(gameType);
     m_gameWindow->setTetrisGame(m_tetrisGame);
 
-    connect(m_tetrisGame, &TetrisGame::needRepaint, m_gameWindow,
+    connect(m_tetrisGame, &s21::TetrisGame::needRepaint, m_gameWindow,
             QOverload<>::of(&GameWindow::repaint));
-    connect(m_tetrisGame, &TetrisGame::highscoreChanged, m_gameHelpWindow,
+    connect(m_tetrisGame, &s21::TetrisGame::highscoreChanged, m_gameHelpWindow,
             &GameHelpWindow::chengetextslotHighScore);
 
-    connect(m_tetrisGame, &TetrisGame::requestGameMenu, this,
+    connect(m_tetrisGame, &s21::TetrisGame::requestGameMenu, this,
             &MainWindow::returnToGameSelection);
 
-    connect(m_tetrisGame, &TetrisGame::scoreChanged, m_gameHelpWindow,
+    connect(m_tetrisGame, &s21::TetrisGame::scoreChanged, m_gameHelpWindow,
             &GameHelpWindow::updateScore);
-    connect(m_tetrisGame, &TetrisGame::levelChanged, m_gameHelpWindow,
+    connect(m_tetrisGame, &s21::TetrisGame::levelChanged, m_gameHelpWindow,
             &GameHelpWindow::updateLevel);
-    connect(m_tetrisGame, &TetrisGame::nextPieceChanged, m_gameHelpWindow,
+    connect(m_tetrisGame, &s21::TetrisGame::nextPieceChanged, m_gameHelpWindow,
             &GameHelpWindow::updateNextPiece);
 
     QLayoutItem *item;

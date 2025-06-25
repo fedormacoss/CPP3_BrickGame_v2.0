@@ -5,11 +5,11 @@
 class GameTest : public ::testing::Test
 {
 protected:
-    Game *game;
+    s21::Game *game;
 
     void SetUp() override
     {
-        game = new Game();
+        game = new s21::Game();
         game->set_width(300);
         game->set_height(300);
         game->startnewgame();

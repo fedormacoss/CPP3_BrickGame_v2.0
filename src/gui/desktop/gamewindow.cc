@@ -35,7 +35,7 @@ void GameWindow::paintEvent(QPaintEvent *event) {
     painter.drawRect(0, 0, width() - 1, height() - 1);
 
     // Отрисовка змейки
-    for (SnakeItem *item : m_game->m_snake->m_snakebody) {
+    for (s21::SnakeItem *item : m_game->m_snake->m_snakebody) {
          painter.setPen(Qt::green);
           painter.setBrush(Qt::green);
       painter.drawEllipse(item->m_x * m_ItemSize, item->m_y * m_ItemSize,
@@ -58,7 +58,7 @@ void GameWindow::paintEvent(QPaintEvent *event) {
         int cell = m_tetrisGame->getBoard()[y][x];
         QRect rect(x * m_cellSize, y * m_cellSize, m_cellSize, m_cellSize);
         if (cell) {
-          painter.fillRect(rect, TetrisGame::COLORS[cell - 1]);
+          painter.fillRect(rect, s21::TetrisGame::COLORS[cell - 1]);
         } else {
           painter.fillRect(rect, Qt::lightGray);
         }
@@ -68,7 +68,7 @@ void GameWindow::paintEvent(QPaintEvent *event) {
     }
 
     if (!m_tetrisGame->isGameOver()) {
-      TetrisGame::Tetromino piece = m_tetrisGame->getCurrentPiece();
+      s21::TetrisGame::Tetromino piece = m_tetrisGame->getCurrentPiece();
       int curX = m_tetrisGame->getCurrentX();
       int curY = m_tetrisGame->getCurrentY();
       for (int y = 0; y < piece.size; y++) {
@@ -76,7 +76,7 @@ void GameWindow::paintEvent(QPaintEvent *event) {
           if (piece.shape[y][x]) {
             QRect rect((curX + x) * m_cellSize, (curY + y) * m_cellSize,
                        m_cellSize, m_cellSize);
-            painter.fillRect(rect, TetrisGame::COLORS[piece.type]);
+            painter.fillRect(rect, s21::TetrisGame::COLORS[piece.type]);
             painter.setPen(Qt::black);
             painter.drawRect(rect);
           }
@@ -95,18 +95,18 @@ void GameWindow::paintEvent(QPaintEvent *event) {
 void GameWindow::Set_Game_type(int gameType) {
   m_gameType = gameType;
   if (m_gameType == 1 && !m_game) {
-    m_game = new Game(this);
+    m_game = new s21::Game(this);
     m_game->set_width(width());
     m_game->set_height(height());
 
-    connect(m_game, &Game::needRepaint, this,
+    connect(m_game, &s21::Game::needRepaint, this,
             QOverload<>::of(&GameWindow::repaint));
 
     m_game->startnewgame();
   } else if (m_gameType == 2) {
     m_cellSize = height() / BOARD_HEIGHT;
     if (m_tetrisGame) {
-      connect(m_tetrisGame, &TetrisGame::needRepaint, this,
+      connect(m_tetrisGame, &s21::TetrisGame::needRepaint, this,
               QOverload<>::of(&GameWindow::repaint));
     }
   }

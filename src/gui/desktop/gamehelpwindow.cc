@@ -35,7 +35,7 @@ void GameHelpWindow::paintEvent(QPaintEvent *event) {
           QRect rect(startX + x * cellSize, startY + y * cellSize, cellSize,
                      cellSize);
           if (m_nextPiece.type >= 0 && m_nextPiece.type < 7) {
-            painter.fillRect(rect, TetrisGame::COLORS[m_nextPiece.type]);
+            painter.fillRect(rect, s21::TetrisGame::COLORS[m_nextPiece.type]);
           }
           painter.setPen(Qt::black);
           painter.drawRect(rect);
@@ -64,7 +64,7 @@ void GameHelpWindow::updateLevel(int newLevel) {
 }
 
 void GameHelpWindow::updateNextPiece() {
-  if (auto game = qobject_cast<TetrisGame *>(sender())) {
+  if (auto game = qobject_cast<s21::TetrisGame *>(sender())) {
     m_nextPiece = game->getNextPiece();
     update();
   }

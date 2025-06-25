@@ -26,7 +26,7 @@ class GameHelpWindow : public QWidget {
   int m_newScorehigh;
   int m_score;
   int m_level;
-  TetrisGame::Tetromino m_nextPiece = {};
+  s21::TetrisGame::Tetromino m_nextPiece = {};
 };
 
 #endif  // GAMEHELPWINDOW_H

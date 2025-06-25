@@ -574,20 +574,21 @@ coverage: test
 	#@echo "Files with coverage data:"
 	#@find . -name "*.gcda" -o -name "*.gcno" | xargs -I {} echo "  {}"
 	@mkdir -p coverage_report
-	gcovr --root $(PWD) \
-          --filter='$(PWD)/brick_game/snake' \
-          --filter='$(PWD)/gui/' \
-          --exclude='$(PWD)/test' \
-          --exclude='$(PWD)/build/test' \
-          --exclude='moc_.*' \
-          --exclude='qrc_.*' \
-          --exclude='unused' \
-          --exclude='/usr/.*' \
-  		  --html-details coverage_report/coverage.html \
-          --print-summary \
-          --gcov-executable $(GCOV_BIN) \
-          --keep \
-          --verbose
+	gcovr --root /home/mss/Documents/CPP3_BrickGame_v2.0-1/src \
+   	  --filter='/home/mss/Documents/CPP3_BrickGame_v2.0-1/src/brick_game/snake' \
+   	  --filter='/home/mss/Documents/CPP3_BrickGame_v2.0-1/src/brick_game/tetris' \
+   	  --exclude='/home/mss/Documents/CPP3_BrickGame_v2.0-1/src/gui/.*' \
+      --exclude='/home/mss/Documents/CPP3_BrickGame_v2.0-1/src/test' \
+      --exclude='/home/mss/Documents/CPP3_BrickGame_v2.0-1/src/build/test' \
+      --exclude='moc_.*' \
+      --exclude='qrc_.*' \
+      --exclude='unused' \
+      --exclude='/usr/.*' \
+      --html-details coverage_report/coverage.html \
+      --print-summary \
+      --gcov-executable /usr/bin/gcov \
+      --keep \
+      --verbose
 
 # Очистка файлов покрытия
 clean_coverage:

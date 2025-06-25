@@ -24,8 +24,8 @@ class MainWindow : public QMainWindow {
   InitWindow *m_initWindow = nullptr;
   GameWindow *m_gameWindow = nullptr;
   GameHelpWindow *m_gameHelpWindow = nullptr;
-  TetrisGame *m_tetrisGame = nullptr;
-  Game *m_game = nullptr;
+  s21::TetrisGame *m_tetrisGame = nullptr;
+  s21::Game *m_game = nullptr;
   QWidget *m_centralWidget;
   QGridLayout *m_gridLayout;
 };
