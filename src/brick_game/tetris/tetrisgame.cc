@@ -66,7 +66,19 @@ namespace s21
     emit nextPieceChanged();
     emit needRepaint();
   }
-
+  void TetrisGame::setgamestatus()
+  {
+    if (m_pauseFlag)
+    {
+      if (timer)
+        timer->stop();
+    }
+    else
+    {
+      if (timer)
+        timer->start(500);
+    }
+  }
   void TetrisGame::handleKeyEvent(int key)
   {
     if (m_gameOverFlag)
@@ -110,6 +122,17 @@ namespace s21
       lockPiece();
       clearLines();
       spawnPiece();
+      emit needRepaint();
+      break;
+
+    case Qt::Key_P:
+      if (m_gameOverFlag)
+      {
+        newGame();
+        return;
+      }
+      m_pauseFlag = !m_pauseFlag;
+      setgamestatus();
       emit needRepaint();
       break;
     }

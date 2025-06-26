@@ -12,7 +12,7 @@
 #include "../../brick_game/help/input.h"
 // #include"../../gui/desktop/gamewindow.h"
 class GameWindow;
-
+class ConsoleSnakeAdapter;
 class SnakeItem;
 class Snake;
 class Game;
@@ -22,6 +22,7 @@ class SnakeItem {
   friend class Snake;
   friend class Game;
   friend class ::GameWindow;
+  friend class ::ConsoleSnakeAdapter;
 
  public:
   SnakeItem(int x, int y);
@@ -35,6 +36,7 @@ class SnakeItem {
 class Snake {
   friend class Game;
   friend class ::GameWindow;
+  friend class ::ConsoleSnakeAdapter;
 
  public:
   Snake();
@@ -53,8 +55,10 @@ class Snake {
 class Game : public QWidget {
   Q_OBJECT
   friend class ::GameWindow;
+  friend class ::ConsoleSnakeAdapter;
 
  public:
+  void handleKeyRelease(QKeyEvent *event);
   // gets
 
   int getWidth() const { return m_widht; }
@@ -113,6 +117,7 @@ class Game : public QWidget {
 
   int m_fillsize_x;
   int m_fillsize_y;
+  bool m_isAccelerated;
   int m_high_score;
   int m_level;
 

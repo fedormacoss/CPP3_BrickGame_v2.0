@@ -29,6 +29,8 @@ SOURCES += \
 # Заголовочные файлы
 HEADERS += \
     gui/desktop/mainwindow.h \
+    gui/cli/snake_Console.h \
+    gui/cli/tetris_console.h \
     gui/desktop/initwindow.h \
     gui/desktop/gamewindow.h \
     gui/desktop/gamehelpwindow.h \

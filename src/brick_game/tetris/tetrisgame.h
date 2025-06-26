@@ -10,9 +10,11 @@ const int BOARD_WIDTH = 10;
 const int BOARD_HEIGHT = 20;
 class GameHelpWindow;
 class TetrisGameTest;
+class ConsoleTetrisAdapter;
 namespace s21 {
 class TetrisGame : public QObject {
   friend class ::TetrisGameTest;
+  friend class ::ConsoleTetrisAdapter;
   Q_OBJECT
  public:
   ~TetrisGame();
@@ -37,6 +39,10 @@ class TetrisGame : public QObject {
   int getLevel() const { return m_level; }
   const Tetromino &getNextPiece() const { return m_nextPiece; }
   int getHighScore() const { return m_highScore; }
+  QTimer *getTimer() const { return timer; }
+  bool isPaused() const { return m_pauseFlag; }
+  void publicHandleKeyEvent(int key) { handleKeyEvent(key); }
+  void callGameLoop() { gameLoop(); }
 // Новые геттеры и сеттеры для тестирования
 #ifdef QT_NO_KEYWORDS
   int getLinesCleared() const { return m_linesCleared; }
@@ -50,20 +56,19 @@ class TetrisGame : public QObject {
   void setScore(int newScore) { m_score = newScore; }
   void setLinesCleared(int lines) { m_linesCleared = lines; }
   void setHighScore(int high) { m_highScore = high; }
-  void callGameLoop() { gameLoop(); }
+
   void callLockPiece() { lockPiece(); }
   void callClearLines() { clearLines(); }
   void callSpawnPiece() { spawnPiece(); }
   void callWriteScore() { write_score(); }
   int callSetHigh() { return set_high(); }
-  void publicHandleKeyEvent(int key) { handleKeyEvent(key); }
+
   void handleKeyEvent(int key);
   void gameLoop();
   bool publicTryMove(const Tetromino &piece, int newX, int newY) {
     return tryMove(piece, newX, newY);
   }
   void publicHardDrop() { hardDrop(); }
-  QTimer *getTimer() const { return timer; }
 
 #endif
 #ifndef QT_NO_KEYWORDS
@@ -82,6 +87,7 @@ class TetrisGame : public QObject {
   void gameLoop();
 #endif
  private:
+  bool m_pauseFlag = false;
   QVector<QVector<int>> m_board;
   Tetromino m_currentPiece;
   Tetromino m_nextPiece;
@@ -104,6 +110,7 @@ class TetrisGame : public QObject {
   void gameOver();
   int set_high();
   void write_score();
+  void setgamestatus();
 };
 }  // namespace s21
 

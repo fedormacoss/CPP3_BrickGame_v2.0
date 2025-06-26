@@ -27,7 +27,8 @@ namespace s21
         m_ismoweblok(false),
         m_score(0),
         m_fillsize_x(0),
-        m_fillsize_y(0)
+        m_fillsize_y(0),
+        m_isAccelerated(false)
   {
     startnewgame();
   }
@@ -65,6 +66,7 @@ namespace s21
     m_ispause = false;
     m_isgmaeover = false;
     m_ismoweblok = false;
+     m_isAccelerated = false;
     m_level = 1;
     m_snake = new Snake();
     m_food = new SnakeItem(10, 10);
@@ -91,6 +93,13 @@ namespace s21
 
     return score_m;
   }
+  void Game::handleKeyRelease(QKeyEvent* event) {
+    if (event->key() == Qt::Key_Space && m_isAccelerated) {
+        m_isAccelerated = false;
+        // Возвращаем нормальную скорость
+        m_movesnaketimer->setInterval(100 - (m_level - 1) * 10);
+    }
+}
   void Game::stopGame()
   {
     if (m_movesnaketimer && m_movesnaketimer->isActive())
@@ -107,7 +116,7 @@ namespace s21
     if (!m_snake)
       return; // Защита
 
-    if (event->key() == Qt::Key_Space)
+    if (event->key() == Qt::Key_P)
     {
       if (m_isgmaeover)
       {
@@ -132,6 +141,13 @@ namespace s21
 
     switch (event->key())
     {
+    case Qt::Key_Space:
+      if (!m_ispause && !m_isgmaeover)
+      {
+        m_movesnaketimer->setInterval(50); 
+        m_isAccelerated=true;
+      }
+      break;
     case Qt::Key_Left:
       if (m_snake->m_snakedirection != Snake::snakedirection::right)
         m_snake->m_snakedirection = Snake::snakedirection::left;
@@ -314,12 +330,19 @@ namespace s21
   }
   void Game::change_level()
   {
-    if(m_score==200){gameover();}
+    if (m_score == 200)
+    {
+      gameover();
+    }
     if (m_score % 5 == 0 && m_level < 10)
     {
       m_level++;
+      int newInterval = 100 - (m_level - 1) * 10;
+      if (!m_isAccelerated) {
+            m_movesnaketimer->setInterval(newInterval);
+        }
       m_movesnaketimer->stop();
-      m_movesnaketimer->start(100 - (m_level - 1) * 10);
+      m_movesnaketimer->start(newInterval);
       emit levelChanged(m_level);
     }
   }

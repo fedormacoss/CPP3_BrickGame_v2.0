@@ -26,6 +26,7 @@ class GameWindow : public QWidget {
 
  protected:
   void keyPressEvent(QKeyEvent *event) override;
+  void keyReleaseEvent(QKeyEvent *event) override;
 
  private:
   int m_ItemSize = 10;

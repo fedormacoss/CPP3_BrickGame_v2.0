@@ -121,3 +121,9 @@ void GameWindow::keyPressEvent(QKeyEvent *event) {
     QWidget::keyPressEvent(event);
   }
 }
+void GameWindow::keyReleaseEvent(QKeyEvent* event) {
+    if (m_game && m_gameType == 1) {
+        m_game->handleKeyRelease(event);
+    }
+    QWidget::keyReleaseEvent(event);
+}
